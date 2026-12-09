@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Profitroom
      */
-    $(".astro_be_form_profitroom").submit(function(){
+    $(".astro_be_form_profitroom").on( 'submit', function(){
 
         var form = $(this);
 
@@ -63,7 +63,7 @@ jQuery( document ).ready(function( $ ) {
         //an empty promo code is not sent; the field is enabled again once the form is submitted,
         //so it can still be filled when the booking engine opens in a new tab
         var coupon = form.find('input[name="code"]');
-        if (coupon.length && $.trim(coupon.val()) === '') {
+        if (coupon.length && String(coupon.val() || '').trim() === '') {
             coupon.prop('disabled', true);
             setTimeout(function() {
                 coupon.prop('disabled', false);

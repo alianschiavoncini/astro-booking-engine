@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Blastness
      */
-    $(".astro_be_form_blastness").submit(function(){
+    $(".astro_be_form_blastness").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         //alert(checkin_date);

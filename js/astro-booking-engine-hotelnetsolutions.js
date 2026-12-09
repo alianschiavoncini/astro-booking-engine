@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * HotelNetSolutions (OnePageBooking)
      */
-    $(".astro_be_form_hotelnetsolutions").submit(function(){
+    $(".astro_be_form_hotelnetsolutions").on( 'submit', function(){
 
         var form = $(this);
 
@@ -36,7 +36,7 @@ jQuery( document ).ready(function( $ ) {
         //opens in a new tab
         var code = form.find('.astro_be_input-coupon');
         var empty = ages.add(code).filter(function(){
-            return $.trim($(this).val()) === '';
+            return String($(this).val() || '').trim() === '';
         });
         if (empty.length) {
             empty.prop('disabled', true);

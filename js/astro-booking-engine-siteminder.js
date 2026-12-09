@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * SiteMinder
      */
-    $(".astro_be_form_siteminder").submit(function(){
+    $(".astro_be_form_siteminder").on( 'submit', function(){
 
         var form = $(this);
 
@@ -14,7 +14,7 @@ jQuery( document ).ready(function( $ ) {
         //an empty promo code is not sent; the field is enabled again once the form is submitted,
         //so it can still be filled when the booking engine opens in a new tab
         var promo = form.find('input[name="promoCode"]');
-        if (promo.length && $.trim(promo.val()) === '') {
+        if (promo.length && String(promo.val() || '').trim() === '') {
             promo.prop('disabled', true);
             setTimeout(function() {
                 promo.prop('disabled', false);

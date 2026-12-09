@@ -313,20 +313,20 @@
                                 e: eta.map(function () { return this.value; }).get() };
                     pannello.prop('hidden', false);
                     bottone.attr('aria-expanded', 'true');
-                    pannello.find('button').first().focus();
+                    pannello.find('button').first().trigger('focus');
                 }
                 function chiudi() { pannello.prop('hidden', true); bottone.attr('aria-expanded', 'false'); }
 
                 bottone.on('click', function () { pannello.prop('hidden') ? apri() : chiudi(); });
-                pulsanti.find('[data-role="save"]').on('click', function () { chiudi(); bottone.focus(); });
+                pulsanti.find('[data-role="save"]').on('click', function () { chiudi(); bottone.trigger('focus'); });
                 pulsanti.find('[data-role="cancel"]').on('click', function () {
                     if (adulti.length) { adulti.val(memoria.a).trigger('change'); }
                     if (bambini.length) { bambini.val(memoria.b).trigger('change'); }
                     if (animali.length) { animali.val(memoria.p).trigger('change'); }
                     eta.each(function (i) { this.value = memoria.e[i]; });
-                    chiudi(); bottone.focus();
+                    chiudi(); bottone.trigger('focus');
                 });
-                $(document).on('keydown', function (e) { if (e.key === 'Escape' && !pannello.prop('hidden')) { chiudi(); bottone.focus(); } });
+                $(document).on('keydown', function (e) { if (e.key === 'Escape' && !pannello.prop('hidden')) { chiudi(); bottone.trigger('focus'); } });
                 $(document).on('click', function (e) {
                     if (!pannello.prop('hidden') && !$.contains(ospiti[0], e.target)) { chiudi(); }
                 });

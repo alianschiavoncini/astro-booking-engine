@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * ResNexus
      */
-    $(".astro_be_form_resnexus").submit(function(){
+    $(".astro_be_form_resnexus").on( 'submit', function(){
 
         var form = $(this);
 

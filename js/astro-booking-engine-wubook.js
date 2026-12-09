@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * WuBook
      */
-    $(".astro_be_form_wubook").submit(function(){
+    $(".astro_be_form_wubook").on( 'submit', function(){
 
         //WuBook expects the dates in dd/mm/yyyy format
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();

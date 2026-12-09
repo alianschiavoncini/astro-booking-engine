@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Journey
      */
-    $(".astro_be_form_journey").submit(function(){
+    $(".astro_be_form_journey").on( 'submit', function(){
 
         var form = $(this);
 

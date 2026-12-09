@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * RevPlus (WebHotelier)
      */
-    $(".astro_be_form_revplus").submit(function(){
+    $(".astro_be_form_revplus").on( 'submit', function(){
 
         var form = $(this);
 
@@ -22,7 +22,7 @@ jQuery( document ).ready(function( $ ) {
         //an empty voucher is not sent; the field is enabled again once the form is submitted,
         //so it can still be filled when the booking engine opens in a new tab
         var voucher = form.find('input[name="voucher"]');
-        if (voucher.length && $.trim(voucher.val()) === '') {
+        if (voucher.length && String(voucher.val() || '').trim() === '') {
             voucher.prop('disabled', true);
             setTimeout(function() {
                 voucher.prop('disabled', false);

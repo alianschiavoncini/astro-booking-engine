@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Kross Booking
      */
-    $(".astro_be_form_krossbooking").submit(function(){
+    $(".astro_be_form_krossbooking").on( 'submit', function(){
 
         var form = $(this);
 

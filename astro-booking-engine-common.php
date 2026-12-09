@@ -193,6 +193,17 @@ function astro_be_option_names($tab = false) {
 				ASTRO_BE_PREFIX . 'bookingdesigner_hotel' => ASTRO_BE_PREFIX . 'bookingdesigner_hotel', //required; the host name of the booking engine
 
 				/**
+				 * Booking Evolution
+				 */
+				ASTRO_BE_PREFIX . 'bookingevolution_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'bookingevolution_form_target' => ASTRO_BE_PREFIX . 'bookingevolution_form_target',
+				ASTRO_BE_PREFIX . 'bookingevolution_coupon' => ASTRO_BE_PREFIX . 'bookingevolution_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'bookingevolution_submit_label' => ASTRO_BE_PREFIX . 'bookingevolution_submit_label', //optional
+
+				//Booking Evolution custom fields
+				ASTRO_BE_PREFIX . 'bookingevolution_hotel' => ASTRO_BE_PREFIX . 'bookingevolution_hotel', //required; the code of the hotel (airmotel for https://secure.bookingevolution.com/be3/airmotel)
+
+				/**
 				 * Booking Expert
 				 */
 				ASTRO_BE_PREFIX . 'bookingexpert_form_method' => esc_attr('get'),
@@ -415,6 +426,26 @@ function astro_be_option_names($tab = false) {
 				ASTRO_BE_PREFIX . 'freetobook_hotel' => ASTRO_BE_PREFIX . 'freetobook_hotel', //required; the token of the booking button (w_tkn)
 
 				/**
+				 * GuestCentric
+				 */
+				ASTRO_BE_PREFIX . 'guestcentric_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'guestcentric_form_target' => ASTRO_BE_PREFIX . 'guestcentric_form_target',
+				ASTRO_BE_PREFIX . 'guestcentric_adults_enable' => ASTRO_BE_PREFIX . 'guestcentric_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'guestcentric_adults_n_default' => ASTRO_BE_PREFIX . 'guestcentric_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'guestcentric_adults_n_max' => ASTRO_BE_PREFIX . 'guestcentric_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'guestcentric_children_enable' => ASTRO_BE_PREFIX . 'guestcentric_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'guestcentric_children_n_default' => ASTRO_BE_PREFIX . 'guestcentric_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'guestcentric_children_n_max' => ASTRO_BE_PREFIX . 'guestcentric_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'guestcentric_childage_enable' => ASTRO_BE_PREFIX . 'guestcentric_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'guestcentric_childage_min' => ASTRO_BE_PREFIX . 'guestcentric_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'guestcentric_childage_max' => ASTRO_BE_PREFIX . 'guestcentric_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'guestcentric_coupon' => ASTRO_BE_PREFIX . 'guestcentric_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'guestcentric_submit_label' => ASTRO_BE_PREFIX . 'guestcentric_submit_label', //optional
+
+				//GuestCentric custom fields
+				ASTRO_BE_PREFIX . 'guestcentric_hotel' => ASTRO_BE_PREFIX . 'guestcentric_hotel', //required; the apikey of the hotel, 32 hexadecimal characters
+
+				/**
 				 * Guestline
 				 */
 				ASTRO_BE_PREFIX . 'guestline_form_method' => esc_attr('get'),
@@ -431,6 +462,43 @@ function astro_be_option_names($tab = false) {
 				//Guestline custom fields
 				ASTRO_BE_PREFIX . 'guestline_site' => ASTRO_BE_PREFIX . 'guestline_site', //required
 				ASTRO_BE_PREFIX . 'guestline_hotel' => ASTRO_BE_PREFIX . 'guestline_hotel', //required
+
+				/**
+				 * HotelinCloud
+				 */
+				ASTRO_BE_PREFIX . 'hotelincloud_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'hotelincloud_form_target' => ASTRO_BE_PREFIX . 'hotelincloud_form_target',
+				ASTRO_BE_PREFIX . 'hotelincloud_adults_enable' => ASTRO_BE_PREFIX . 'hotelincloud_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelincloud_adults_n_default' => ASTRO_BE_PREFIX . 'hotelincloud_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'hotelincloud_adults_n_max' => ASTRO_BE_PREFIX . 'hotelincloud_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'hotelincloud_children_enable' => ASTRO_BE_PREFIX . 'hotelincloud_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelincloud_children_n_default' => ASTRO_BE_PREFIX . 'hotelincloud_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelincloud_children_n_max' => ASTRO_BE_PREFIX . 'hotelincloud_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelincloud_submit_label' => ASTRO_BE_PREFIX . 'hotelincloud_submit_label', //optional
+
+				//HotelinCloud custom fields
+				ASTRO_BE_PREFIX . 'hotelincloud_hotel' => ASTRO_BE_PREFIX . 'hotelincloud_hotel', //required; the number of the property
+
+				/**
+				 * Hotellinx (Vitec Hotellinx)
+				 */
+				ASTRO_BE_PREFIX . 'hotellinx_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'hotellinx_form_target' => ASTRO_BE_PREFIX . 'hotellinx_form_target',
+				ASTRO_BE_PREFIX . 'hotellinx_adults_enable' => ASTRO_BE_PREFIX . 'hotellinx_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotellinx_adults_n_default' => ASTRO_BE_PREFIX . 'hotellinx_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'hotellinx_adults_n_max' => ASTRO_BE_PREFIX . 'hotellinx_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'hotellinx_children_enable' => ASTRO_BE_PREFIX . 'hotellinx_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotellinx_children_n_default' => ASTRO_BE_PREFIX . 'hotellinx_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'hotellinx_children_n_max' => ASTRO_BE_PREFIX . 'hotellinx_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'hotellinx_childage_enable' => ASTRO_BE_PREFIX . 'hotellinx_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotellinx_childage_min' => ASTRO_BE_PREFIX . 'hotellinx_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'hotellinx_childage_max' => ASTRO_BE_PREFIX . 'hotellinx_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'hotellinx_coupon' => ASTRO_BE_PREFIX . 'hotellinx_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'hotellinx_submit_label' => ASTRO_BE_PREFIX . 'hotellinx_submit_label', //optional
+
+				//Hotellinx (Vitec Hotellinx) custom fields
+				ASTRO_BE_PREFIX . 'hotellinx_hotel' => ASTRO_BE_PREFIX . 'hotellinx_hotel', //required; the address of the booking engine (https://book.your-hotel.fi)
+				ASTRO_BE_PREFIX . 'hotellinx_hotelcode' => ASTRO_BE_PREFIX . 'hotellinx_hotelcode', //optional; the number of the hotel in the booking engine, ALL when empty
 
 				/**
 				 * HotelNetSolutions (OnePageBooking)
@@ -451,6 +519,26 @@ function astro_be_option_names($tab = false) {
 
 				//HotelNetSolutions custom fields
 				ASTRO_BE_PREFIX . 'hotelnetsolutions_hotel' => ASTRO_BE_PREFIX . 'hotelnetsolutions_hotel', //required; booking engine address
+
+				/**
+				 * Hotel Spider
+				 */
+				ASTRO_BE_PREFIX . 'hotelspider_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'hotelspider_form_target' => ASTRO_BE_PREFIX . 'hotelspider_form_target',
+				ASTRO_BE_PREFIX . 'hotelspider_adults_enable' => ASTRO_BE_PREFIX . 'hotelspider_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelspider_adults_n_default' => ASTRO_BE_PREFIX . 'hotelspider_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'hotelspider_adults_n_max' => ASTRO_BE_PREFIX . 'hotelspider_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'hotelspider_children_enable' => ASTRO_BE_PREFIX . 'hotelspider_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelspider_children_n_default' => ASTRO_BE_PREFIX . 'hotelspider_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelspider_children_n_max' => ASTRO_BE_PREFIX . 'hotelspider_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelspider_childage_enable' => ASTRO_BE_PREFIX . 'hotelspider_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelspider_childage_min' => ASTRO_BE_PREFIX . 'hotelspider_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelspider_childage_max' => ASTRO_BE_PREFIX . 'hotelspider_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'hotelspider_coupon' => ASTRO_BE_PREFIX . 'hotelspider_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'hotelspider_submit_label' => ASTRO_BE_PREFIX . 'hotelspider_submit_label', //optional
+
+				//Hotel Spider custom fields
+				ASTRO_BE_PREFIX . 'hotelspider_hotel' => ASTRO_BE_PREFIX . 'hotelspider_hotel', //required; the hotel id, 16 hexadecimal characters
 
 				/**
 				 * Amadeus iHotelier (TravelClick)
@@ -533,6 +621,25 @@ function astro_be_option_names($tab = false) {
 				ASTRO_BE_PREFIX . 'krossbooking_hotel' => ASTRO_BE_PREFIX . 'krossbooking_hotel', //required; the code of the property
 
 				/**
+				 * Mercurio Sistemi
+				 */
+				ASTRO_BE_PREFIX . 'mercuriosistemi_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'mercuriosistemi_form_target' => ASTRO_BE_PREFIX . 'mercuriosistemi_form_target',
+				ASTRO_BE_PREFIX . 'mercuriosistemi_adults_enable' => ASTRO_BE_PREFIX . 'mercuriosistemi_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'mercuriosistemi_adults_n_default' => ASTRO_BE_PREFIX . 'mercuriosistemi_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'mercuriosistemi_adults_n_max' => ASTRO_BE_PREFIX . 'mercuriosistemi_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'mercuriosistemi_children_enable' => ASTRO_BE_PREFIX . 'mercuriosistemi_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'mercuriosistemi_children_n_default' => ASTRO_BE_PREFIX . 'mercuriosistemi_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'mercuriosistemi_children_n_max' => ASTRO_BE_PREFIX . 'mercuriosistemi_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'mercuriosistemi_childage_enable' => ASTRO_BE_PREFIX . 'mercuriosistemi_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'mercuriosistemi_childage_min' => ASTRO_BE_PREFIX . 'mercuriosistemi_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'mercuriosistemi_childage_max' => ASTRO_BE_PREFIX . 'mercuriosistemi_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'mercuriosistemi_submit_label' => ASTRO_BE_PREFIX . 'mercuriosistemi_submit_label', //optional
+
+				//Mercurio Sistemi custom fields
+				ASTRO_BE_PREFIX . 'mercuriosistemi_hotel' => ASTRO_BE_PREFIX . 'mercuriosistemi_hotel', //required; the number of the hotel
+
+				/**
 				 * Mews
 				 */
 				ASTRO_BE_PREFIX . 'mews_form_method' => esc_attr('get'),
@@ -610,6 +717,26 @@ function astro_be_option_names($tab = false) {
 
 				//Net Affinity custom fields
 				ASTRO_BE_PREFIX . 'netaffinity_hotel' => ASTRO_BE_PREFIX . 'netaffinity_hotel', //required; the address of the booking page of the hotel website
+
+				/**
+				 * Obehotel
+				 */
+				ASTRO_BE_PREFIX . 'obehotel_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'obehotel_form_target' => ASTRO_BE_PREFIX . 'obehotel_form_target',
+				ASTRO_BE_PREFIX . 'obehotel_adults_enable' => ASTRO_BE_PREFIX . 'obehotel_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'obehotel_adults_n_default' => ASTRO_BE_PREFIX . 'obehotel_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'obehotel_adults_n_max' => ASTRO_BE_PREFIX . 'obehotel_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'obehotel_children_enable' => ASTRO_BE_PREFIX . 'obehotel_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'obehotel_children_n_default' => ASTRO_BE_PREFIX . 'obehotel_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'obehotel_children_n_max' => ASTRO_BE_PREFIX . 'obehotel_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'obehotel_childage_enable' => ASTRO_BE_PREFIX . 'obehotel_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'obehotel_childage_min' => ASTRO_BE_PREFIX . 'obehotel_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'obehotel_childage_max' => ASTRO_BE_PREFIX . 'obehotel_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'obehotel_coupon' => ASTRO_BE_PREFIX . 'obehotel_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'obehotel_submit_label' => ASTRO_BE_PREFIX . 'obehotel_submit_label', //optional
+
+				//Obehotel custom fields
+				ASTRO_BE_PREFIX . 'obehotel_hotel' => ASTRO_BE_PREFIX . 'obehotel_hotel', //required; the hotel code (booking.obehotel.com) or the booking engine address with the property id (cloud)
 
 				/**
 				 * Octorate
@@ -797,6 +924,26 @@ function astro_be_option_names($tab = false) {
 				ASTRO_BE_PREFIX . 'roiback_code' => ASTRO_BE_PREFIX . 'roiback_code', //required
 
 				/**
+				 * RoomCloud
+				 */
+				ASTRO_BE_PREFIX . 'roomcloud_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'roomcloud_form_target' => ASTRO_BE_PREFIX . 'roomcloud_form_target',
+				ASTRO_BE_PREFIX . 'roomcloud_adults_enable' => ASTRO_BE_PREFIX . 'roomcloud_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'roomcloud_adults_n_default' => ASTRO_BE_PREFIX . 'roomcloud_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'roomcloud_adults_n_max' => ASTRO_BE_PREFIX . 'roomcloud_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'roomcloud_children_enable' => ASTRO_BE_PREFIX . 'roomcloud_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'roomcloud_children_n_default' => ASTRO_BE_PREFIX . 'roomcloud_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'roomcloud_children_n_max' => ASTRO_BE_PREFIX . 'roomcloud_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'roomcloud_childage_enable' => ASTRO_BE_PREFIX . 'roomcloud_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'roomcloud_childage_min' => ASTRO_BE_PREFIX . 'roomcloud_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'roomcloud_childage_max' => ASTRO_BE_PREFIX . 'roomcloud_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'roomcloud_coupon' => ASTRO_BE_PREFIX . 'roomcloud_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'roomcloud_submit_label' => ASTRO_BE_PREFIX . 'roomcloud_submit_label', //optional
+
+				//RoomCloud custom fields
+				ASTRO_BE_PREFIX . 'roomcloud_hotel' => ASTRO_BE_PREFIX . 'roomcloud_hotel', //required; the number of the hotel
+
+				/**
 				 * Sabre SynXis
 				 */
 				ASTRO_BE_PREFIX . 'synxis_form_method' => esc_attr('get'),
@@ -957,6 +1104,26 @@ function astro_be_option_names($tab = false) {
 
 				//Smartness custom fields
 				ASTRO_BE_PREFIX . 'smartness_hotel' => ASTRO_BE_PREFIX . 'smartness_hotel', //required; the host and the code of the property (yourhotel.bookpage.io/12345), or the host only
+
+				/**
+				 * SysHotel On Line
+				 */
+				ASTRO_BE_PREFIX . 'syshotel_form_method' => esc_attr('get'),
+				ASTRO_BE_PREFIX . 'syshotel_form_target' => ASTRO_BE_PREFIX . 'syshotel_form_target',
+				ASTRO_BE_PREFIX . 'syshotel_adults_enable' => ASTRO_BE_PREFIX . 'syshotel_adults_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'syshotel_adults_n_default' => ASTRO_BE_PREFIX . 'syshotel_adults_n_default', //required >= 1
+				ASTRO_BE_PREFIX . 'syshotel_adults_n_max' => ASTRO_BE_PREFIX . 'syshotel_adults_n_max', //required >= 1
+				ASTRO_BE_PREFIX . 'syshotel_children_enable' => ASTRO_BE_PREFIX . 'syshotel_children_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'syshotel_children_n_default' => ASTRO_BE_PREFIX . 'syshotel_children_n_default', //required >= 0
+				ASTRO_BE_PREFIX . 'syshotel_children_n_max' => ASTRO_BE_PREFIX . 'syshotel_children_n_max', //required >= 0
+				ASTRO_BE_PREFIX . 'syshotel_childage_enable' => ASTRO_BE_PREFIX . 'syshotel_childage_enable', //enable/disable
+				ASTRO_BE_PREFIX . 'syshotel_childage_min' => ASTRO_BE_PREFIX . 'syshotel_childage_min', //required >= 0
+				ASTRO_BE_PREFIX . 'syshotel_childage_max' => ASTRO_BE_PREFIX . 'syshotel_childage_max', //required >= 0
+				ASTRO_BE_PREFIX . 'syshotel_coupon' => ASTRO_BE_PREFIX . 'syshotel_coupon', //enable/disable
+				ASTRO_BE_PREFIX . 'syshotel_submit_label' => ASTRO_BE_PREFIX . 'syshotel_submit_label', //optional
+
+				//SysHotel On Line custom fields
+				ASTRO_BE_PREFIX . 'syshotel_hotel' => ASTRO_BE_PREFIX . 'syshotel_hotel', //required; the booking engine address with environment, hotel and stile
 
 				/**
 				 * TecHotel (Picasso Online)
@@ -1297,6 +1464,36 @@ function astro_be_get_option_sanitize_callback( $option_name ) {
 	}
 	if ( 'seekda_hotel' === $name ) {
 		return 'astro_be_sanitize_seekda_hotel';
+	}
+	if ( 'bookingevolution_hotel' === $name ) {
+		return 'astro_be_sanitize_bookingevolution_hotel';
+	}
+	if ( 'hotelincloud_hotel' === $name ) {
+		return 'astro_be_sanitize_hotelincloud_hotel';
+	}
+	if ( 'roomcloud_hotel' === $name ) {
+		return 'astro_be_sanitize_roomcloud_hotel';
+	}
+	if ( 'guestcentric_hotel' === $name ) {
+		return 'astro_be_sanitize_guestcentric_hotel';
+	}
+	if ( 'hotellinx_hotel' === $name ) {
+		return 'astro_be_sanitize_hotellinx_hotel';
+	}
+	if ( 'hotellinx_hotelcode' === $name ) {
+		return 'astro_be_sanitize_hotellinx_hotelcode';
+	}
+	if ( 'hotelspider_hotel' === $name ) {
+		return 'astro_be_sanitize_hotelspider_hotel';
+	}
+	if ( 'mercuriosistemi_hotel' === $name ) {
+		return 'astro_be_sanitize_mercuriosistemi_hotel';
+	}
+	if ( 'obehotel_hotel' === $name ) {
+		return 'astro_be_sanitize_obehotel_hotel';
+	}
+	if ( 'syshotel_hotel' === $name ) {
+		return 'astro_be_sanitize_syshotel_hotel';
 	}
 	if ( 'profitroom_hotel' === $name ) {
 		return 'astro_be_sanitize_profitroom_hotel';
@@ -1967,6 +2164,202 @@ function astro_be_sanitize_netaffinity_hotel( $value ) {
 	}
 
 	return $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['path'] ) ? $parts['path'] : '/' );
+}
+
+/**
+ * Booking Evolution booking engine address: only the code of the hotel is kept (airmotel for
+ * https://secure.bookingevolution.com/be3/airmotel?checkin=..., for https://secure.bookingevolution.com/be2m/?hotel=airmotel
+ * or for the widget data-hotel="airmotel"). The code alone is accepted as well.
+ */
+function astro_be_sanitize_bookingevolution_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = trim( $value );
+
+	if ( preg_match( '#bookingevolution\.com/be3/([A-Za-z0-9_-]+)#i', $value, $matches )
+		|| preg_match( '#bookingevolution\.com/[^\#]*?[?&](?:amp;)?(?:hotel|id)=([A-Za-z0-9_-]+)#i', $value, $matches )
+		|| preg_match( '#data-hotel=["\']([A-Za-z0-9_-]+)#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+
+	return preg_match( '/^[A-Za-z0-9_-]{1,50}$/', $value ) ? $value : '';
+}
+
+/**
+ * HotelinCloud booking engine address: only the number of the property is kept (12345 for
+ * https://booking.hotelincloud.com/it/show/12345 or https://www.ciaobnb.com/show/12345?embedded=1). The number
+ * alone is accepted as well.
+ */
+function astro_be_sanitize_hotelincloud_hotel( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( preg_match( '#/show/(\d+)#', $value, $matches ) ) {
+		return $matches[1];
+	}
+
+	return preg_match( '/^\d{1,10}$/', $value ) ? $value : '';
+}
+
+/**
+ * RoomCloud booking engine address: only the number of the hotel is kept (5684 for
+ * https://booking.roomcloud.net/be/se2/hotel.jsp?hotel=5684). The number alone is accepted as well.
+ */
+function astro_be_sanitize_roomcloud_hotel( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( preg_match( '#[?&](?:amp;)?hotel=(\d+)#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+
+	return preg_match( '/^\d{1,10}$/', $value ) ? $value : '';
+}
+
+/**
+ * GuestCentric booking engine address: only the key of the hotel (apikey, 32 hexadecimal characters) is kept,
+ * as in https://hypercommerce.guestcentric.net/?gc=<key>, https://book.your-hotel.com/?gc=<key> or
+ * https://secure.guestcentric.net/api/bg/book.php?apikey=<key>. The key alone is accepted as well.
+ */
+function astro_be_sanitize_guestcentric_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = trim( $value );
+
+	if ( preg_match( '#[?&](?:amp;)?(?:gc|apikey)=([a-f0-9]{32})#i', $value, $matches ) ) {
+		return strtolower( $matches[1] );
+	}
+
+	return preg_match( '/^[a-f0-9]{32}$/i', $value ) ? strtolower( $value ) : '';
+}
+
+/**
+ * Hotellinx booking engine address: only the address of the site is kept (https://book.your-hotel.fi for
+ * https://book.your-hotel.fi/home or https://book.your-hotel.fi/deeplink/?lang=fi...).
+ */
+function astro_be_sanitize_hotellinx_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = esc_url_raw( trim( $value ), array( 'http', 'https' ) );
+	$parts = ( '' !== $value ) ? wp_parse_url( $value ) : false;
+
+	if ( empty( $parts['host'] ) ) {
+		return '';
+	}
+
+	return 'https://' . strtolower( $parts['host'] );
+}
+
+/**
+ * Hotellinx hotel code: the number of the hotel in the booking engine, or ALL for the hotels of the group.
+ * The hotelCode of a pasted booking engine address is taken as well. Empty when not set.
+ */
+function astro_be_sanitize_hotellinx_hotelcode( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( preg_match( '#[?&](?:amp;)?hotelCode=([A-Za-z0-9]+)#i', $value, $matches ) ) {
+		$value = $matches[1];
+	}
+
+	return preg_match( '/^[A-Za-z0-9]{1,10}$/', $value ) ? $value : '';
+}
+
+/**
+ * Hotel Spider booking engine address: only the id of the hotel (16 hexadecimal characters) is kept, as in
+ * https://reservations.hotel-spider.com/02c5a9d766bc2444. The id alone is accepted as well.
+ */
+function astro_be_sanitize_hotelspider_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = trim( $value );
+
+	if ( preg_match( '#reservations\.hotel-spider\.com/([a-f0-9]{16})(?:[/?\#]|$)#i', $value, $matches ) ) {
+		return strtolower( $matches[1] );
+	}
+
+	return preg_match( '/^[a-f0-9]{16}$/i', $value ) ? strtolower( $value ) : '';
+}
+
+/**
+ * Mercurio Sistemi booking engine address: only the number of the hotel is kept (1121 for
+ * https://booking.mercuriosistemi.com/hotel/1121/it). The number alone is accepted as well.
+ */
+function astro_be_sanitize_mercuriosistemi_hotel( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( preg_match( '#booking\.mercuriosistemi\.com/hotel/(\d+)#i', $value, $matches ) ) {
+		return $matches[1];
+	}
+
+	return preg_match( '/^\d{1,10}$/', $value ) ? $value : '';
+}
+
+/**
+ * Obehotel booking engine address, two platforms:
+ * - booking.obehotel.com: the code of the hotel, eight letters and numbers (P4K31RXR for
+ *   https://booking.obehotel.com/step1.php?hotel=P4K31RXR&lang=es); the code alone is accepted as well;
+ * - Obehotel cloud: the address of the booking engine with the number of the property, as
+ *   https://booking.your-hotel.com/booking/property?id=100039 (from https://booking.your-hotel.com/es/booking/property?id=100039&from=...).
+ */
+function astro_be_sanitize_obehotel_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = trim( $value );
+
+	if ( preg_match( '#obehotel\.com/[a-z0-9_]+\.php\?(?:[^\#]*?&(?:amp;)?)?hotel=([A-Za-z0-9]{8})(?![A-Za-z0-9])#i', $value, $matches ) ) {
+		return strtoupper( $matches[1] );
+	}
+
+	if ( preg_match( '#^https?://([a-z0-9.-]+)/(?:[a-z]{2}/)?booking/property\?(?:[^\#]*?&(?:amp;)?)?id=(\d+)#i', $value, $matches ) ) {
+		return 'https://' . strtolower( $matches[1] ) . '/booking/property?id=' . $matches[2];
+	}
+
+	return preg_match( '/^[A-Za-z0-9]{8}$/', $value ) ? strtoupper( $value ) : '';
+}
+
+/**
+ * SysHotel On Line booking engine address: environment, hotel and style sheet are kept, as
+ * https://pay.syshotelonline.it/reserva/sc_scheda.php?hotel=46&stile=hotel.css, from any address of the
+ * booking engine of the hotel (sc_scheda.php or pannello.php, with the other parameters too).
+ */
+function astro_be_sanitize_syshotel_hotel( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$value = str_replace( '&amp;', '&', trim( $value ) );
+
+	if ( ! preg_match( '#pay\.syshotelonline\.it/([a-z0-9_]+)/#i', $value, $environment )
+		|| ! preg_match( '#[?&]hotel=(\d+)#i', $value, $hotel )
+		|| ! preg_match( '#[?&]stile=([A-Za-z0-9_.\-]+\.css)#i', $value, $style ) ) {
+		return '';
+	}
+
+	return 'https://pay.syshotelonline.it/' . strtolower( $environment[1] ) . '/sc_scheda.php?hotel=' . $hotel[1] . '&stile=' . $style[1];
 }
 
 /**
@@ -2845,7 +3238,7 @@ add_shortcode('astro-booking-engine', 'astro_be_shortcode_output');
  * Return the form action URL based on language.
  */
 function astro_be_get_provider_form_action_url_language() {
-	$provider = get_option(ASTRO_BE_PREFIX.'provider');
+	$provider = astro_be_get_sanitized_option(ASTRO_BE_PREFIX.'provider');
 
 	$form_urls = get_option(ASTRO_BE_PREFIX.$provider.'_language');
 	if ( ! is_array( $form_urls ) ) {
@@ -3242,6 +3635,126 @@ function astro_return_bookassist_language() {
 	$lang = astro_return_post_language();
 
 	return preg_match( '/^[a-z]{2}$/', $lang ) ? $lang : 'en';
+}
+
+/**
+ * Booking Evolution: return the language, as the booking engine numbers it: 1 Italian, 2 English, 3 French,
+ * 4 Spanish, 5 German. The others go to English.
+ */
+function astro_return_bookingevolution_language() {
+
+	$codes = array( 'it' => '1', 'en' => '2', 'fr' => '3', 'es' => '4', 'de' => '5' );
+	$lang  = astro_return_post_language();
+
+	return isset( $codes[ $lang ] ) ? $codes[ $lang ] : '2';
+}
+
+/**
+ * HotelinCloud: return the language, a segment of the booking engine address. The others go to English.
+ */
+function astro_return_hotelincloud_language() {
+
+	$lang = astro_return_post_language();
+
+	return in_array( $lang, array( 'it', 'en', 'de', 'es', 'fr', 'ru' ), true ) ? $lang : 'en';
+}
+
+/**
+ * RoomCloud: return the language. Every hotel has its own languages; the booking engine opens in English with
+ * the others.
+ */
+function astro_return_roomcloud_language() {
+
+	$lang = astro_return_post_language();
+
+	return in_array( $lang, array( 'it', 'en', 'de', 'fr', 'es', 'ru' ), true ) ? $lang : 'en';
+}
+
+/**
+ * GuestCentric: return the language, two letters (br for Brazilian Portuguese). Every hotel has its own
+ * languages and the booking engine falls back to its default with the others.
+ */
+function astro_return_guestcentric_language() {
+
+	if ( 'pt-br' === strtolower( get_bloginfo( 'language' ) ) ) {
+		return 'br';
+	}
+
+	$lang = astro_return_post_language();
+
+	return preg_match( '/^[a-z]{2}$/', $lang ) ? $lang : 'en';
+}
+
+/**
+ * Hotellinx: return the language. The booking engine has only Finnish, Swedish, English, German and
+ * Estonian and stops with any other: the others go to English.
+ */
+function astro_return_hotellinx_language() {
+
+	$lang = astro_return_post_language();
+
+	return in_array( $lang, array( 'fi', 'sv', 'en', 'de', 'et' ), true ) ? $lang : 'en';
+}
+
+/**
+ * Hotel Spider: return the language, two letters (no for Norwegian). The booking engine falls back to
+ * English with the languages it does not have.
+ */
+function astro_return_hotelspider_language() {
+
+	$lang = astro_return_post_language();
+	if ( 'nb' === $lang || 'nn' === $lang ) {
+		$lang = 'no';
+	}
+
+	$languages = array( 'ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'it', 'ja', 'ko', 'mr', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'ta', 'te', 'th', 'zh' );
+
+	return in_array( $lang, $languages, true ) ? $lang : 'en';
+}
+
+/**
+ * Mercurio Sistemi: return the language, a segment of the booking engine address. The date format follows
+ * it (the script composes it): Italian, English, German, French and Russian, the others go to English.
+ */
+function astro_return_mercuriosistemi_language() {
+
+	$lang = astro_return_post_language();
+
+	return in_array( $lang, array( 'it', 'en', 'de', 'fr', 'ru' ), true ) ? $lang : 'en';
+}
+
+/**
+ * Obehotel (booking.obehotel.com): return the language, two letters. Every hotel has its own languages and
+ * the booking engine opens in Spanish with the others.
+ */
+function astro_return_obehotel_language() {
+
+	$lang = astro_return_post_language();
+
+	return preg_match( '/^[a-z]{2}$/', $lang ) ? $lang : 'en';
+}
+
+/**
+ * Obehotel cloud: return the language, a segment of the booking engine address. A language the booking
+ * engine does not have gives a page not found: the others go to English.
+ */
+function astro_return_obehotel_cloud_language() {
+
+	$lang = astro_return_post_language();
+
+	return in_array( $lang, array( 'en', 'es', 'it', 'pt', 'de', 'fr', 'ca', 'nl', 'ru' ), true ) ? $lang : 'en';
+}
+
+/**
+ * SysHotel On Line: return the language, as the booking engine names it (I, UK, F, D...). A language the hotel
+ * does not have opens in English.
+ */
+function astro_return_syshotel_language() {
+
+	$codes = array( 'it' => 'I', 'en' => 'UK', 'fr' => 'F', 'de' => 'D', 'es' => 'E', 'nl' => 'NL', 'ru' => 'RU', 'pl' => 'PL', 'sv' => 'SV', 'pt' => 'PO', 'zh' => 'CN', 'ja' => 'JP' );
+	$lang  = astro_return_post_language();
+
+	return isset( $codes[ $lang ] ) ? $codes[ $lang ] : 'UK';
 }
 
 /**

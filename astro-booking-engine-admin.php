@@ -262,7 +262,7 @@ function astro_be_review_notice_actions() {
 	switch ( $action ) {
 		case 'write' :
 			update_option( ASTRO_BE_PREFIX . 'review_notice_dismissed', 'done' );
-			wp_redirect( 'https://wordpress.org/support/plugin/astro-booking-engine/reviews/#new-post' );
+			wp_redirect( 'https://wordpress.org/support/plugin/astro-booking-engine/reviews/#new-post' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed wordpress.org address, not user input.
 			exit;
 
 		case 'done' :

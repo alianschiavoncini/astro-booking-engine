@@ -1,0 +1,55 @@
+jQuery( document ).ready(function( $ ) {
+
+    /**
+     * RoomCloud
+     */
+    $(".astro_be_form_roomcloud").on( 'submit', function(){
+
+        var form = $(this);
+
+        //the dates of the hidden fields are in Y-m-d format
+        var arrival = form.find('.astro_be_input-checkin-js').val();
+        var departure = form.find('.astro_be_input-checkout-js').val();
+        var nights = Math.round((Date.parse(departure) - Date.parse(arrival)) / 86400000);
+        if (!(nights > 0)) {
+            nights = 1;
+        }
+        var ymd = function(date) {
+            var p = String(date || '').split('-');
+            return { y: p[0], m: p[1], d: p[2] };
+        };
+
+        //adults and children: the selects when they are shown, the hidden fields otherwise
+        var adultsField = form.find('.astro_be_select-adults');
+        var adults = parseInt(adultsField.length ? adultsField.val() : form.find('#astro_be_form_roomcloud_adults').val(), 10) || 1;
+        var childrenField = form.find('.astro_be_select-children');
+        var children = parseInt(childrenField.length ? childrenField.val() : form.find('#astro_be_form_roomcloud_children').val(), 10) || 0;
+        var ages = [];
+        form.find('.astro_be_select-children_age').slice(0, children).each(function() {
+            ages.push($(this).val());
+        });
+
+        //dates in Ymd format
+        form.find('#astro_be_form_roomcloud_checkin').val(String(arrival || '').replace(/-/g, ''));
+        form.find('#astro_be_form_roomcloud_checkout').val(String(departure || '').replace(/-/g, ''));
+
+        //the ages of the children: ages_0 once for each child; one hidden field each, added at every submit
+        //in place of the previous ones
+        form.find('input.astro_be_roomcloud_childage').remove();
+        $.each(ages, function(i, age) {
+            $('<input type="hidden" class="astro_be_roomcloud_childage" name="ages_0" />').val(age).appendTo(form);
+        });
+
+        //an empty promotional code is not sent; the field is enabled again once the form is submitted,
+        //so it can still be filled when the booking engine opens in a new tab
+        var coupon = form.find('input[name="pin"]');
+        if (coupon.length && String(coupon.val() || '').trim() === '') {
+            coupon.prop('disabled', true);
+            setTimeout(function() {
+                coupon.prop('disabled', false);
+            }, 0);
+        }
+
+    });
+
+});

@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Bookassist
      */
-    $(".astro_be_form_bookassist").submit(function(){
+    $(".astro_be_form_bookassist").on( 'submit', function(){
 
         var form = $(this);
 

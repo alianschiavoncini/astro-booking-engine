@@ -19,7 +19,7 @@ jQuery( document ).ready(function( $ ) {
     }
 
     // Show/hide the provider panel
-    $("#astro_be_provider").change(function(){
+    $("#astro_be_provider").on( 'change', function(){
         $(this).find("option:selected").each(function(){
             var optionValue = $(this).attr("value");
             if(optionValue){
@@ -29,7 +29,7 @@ jQuery( document ).ready(function( $ ) {
                 $(".box").hide();
             }
         });
-    }).change();
+    }).trigger( 'change' );
 
 
     /**
@@ -42,7 +42,7 @@ jQuery( document ).ready(function( $ ) {
     var iperbooking_treatment_add_button = $(".iperbooking-treatment-options-add-field");
 
     var iperbooking_treatment_n = $('.iperbooking-treatment .provider-fieldset').length;
-    $(iperbooking_treatment_add_button).click(function(e) {
+    $(iperbooking_treatment_add_button).on( 'click', function(e) {
         e.preventDefault();
         if (iperbooking_treatment_n < iperbooking_treatment_max_fields) {
             iperbooking_treatment_n++;
@@ -85,7 +85,7 @@ jQuery( document ).ready(function( $ ) {
     var iperbooking_language_add_button = $(".iperbooking-language-options-add-field");
 
     var iperbooking_language_n = $('.iperbooking-language .provider-fieldset').length;
-    $(iperbooking_language_add_button).click(function(e) {
+    $(iperbooking_language_add_button).on( 'click', function(e) {
         e.preventDefault();
         if (iperbooking_language_n < iperbooking_language_max_fields) {
             iperbooking_language_n++;
@@ -125,7 +125,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Form validation on submit
      */
-    $('form.astro_be_settings_form').submit( function() {
+    $('form.astro_be_settings_form').on( 'submit', function() {
 
         var $error_msg = '';
 
@@ -148,7 +148,7 @@ jQuery( document ).ready(function( $ ) {
         //beddy
         if($('.box.beddy').css('display') == 'block') {
 
-            var astro_be_beddy_hotel = $.trim($('#astro_be_beddy_hotel').val());
+            var astro_be_beddy_hotel = String($('#astro_be_beddy_hotel').val() || '').trim();
             if (astro_be_beddy_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?[a-z0-9]([a-z0-9-]*[a-z0-9])?\.beddy\.io([\/?#]|$)/i.test(astro_be_beddy_hotel) && !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/i.test(astro_be_beddy_hotel)) {
@@ -187,7 +187,7 @@ jQuery( document ).ready(function( $ ) {
         //begenius
         if($('.box.begenius').css('display') == 'block') {
 
-            var astro_be_begenius_hotel = $.trim( $('#astro_be_begenius_hotel').val() );
+            var astro_be_begenius_hotel = String( $('#astro_be_begenius_hotel').val() ).trim();
             if (astro_be_begenius_hotel == '') {
                 $error_msg += '- Hotel code: the field is required.\n';
             } else if (!/^[A-Za-z0-9_-]+$/.test(astro_be_begenius_hotel)) {
@@ -259,10 +259,28 @@ jQuery( document ).ready(function( $ ) {
 
         }
 
+        //bookingevolution
+        if($('.box.bookingevolution').css('display') == 'block') {
+
+            var astro_be_bookingevolution_hotel = String($('#astro_be_bookingevolution_hotel').val() || '').trim();
+            if (astro_be_bookingevolution_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/bookingevolution\.com\/be3\/[a-z0-9_-]+/i.test(astro_be_bookingevolution_hotel) || /bookingevolution\.com\/.*[?&](hotel|id)=[a-z0-9_-]+/i.test(astro_be_bookingevolution_hotel) || /data-hotel=[\"'][a-z0-9_-]+/i.test(astro_be_bookingevolution_hotel) || /^[a-z0-9_-]+$/i.test(astro_be_bookingevolution_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://secure.bookingevolution.com/be3/yourhotel\n';
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'Booking Evolution fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
         //bookingexpert
         if($('.box.bookingexpert').css('display') == 'block') {
 
-            var astro_be_bookingexpert_layout = $.trim($('#astro_be_bookingexpert_layout').val());
+            var astro_be_bookingexpert_layout = String($('#astro_be_bookingexpert_layout').val() || '').trim();
             if (astro_be_bookingexpert_layout == '') {
                 $error_msg += '- layout: the field is required.\n';
             } else if (!/^\d+$/.test(astro_be_bookingexpert_layout) && !/[?&]layout=\d+/.test(astro_be_bookingexpert_layout)) {
@@ -330,7 +348,7 @@ jQuery( document ).ready(function( $ ) {
         //octorate
         if($('.box.octorate').css('display') == 'block') {
 
-            var astro_be_octorate_codice = $.trim($('#astro_be_octorate_codice').val());
+            var astro_be_octorate_codice = String($('#astro_be_octorate_codice').val() || '').trim();
             if (astro_be_octorate_codice == '') {
                 $error_msg += '- codice: the field is required.\n';
             } else if (!/^\d+$/.test(astro_be_octorate_codice) && !/[?&]codice=\d+/.test(astro_be_octorate_codice)) {
@@ -364,14 +382,14 @@ jQuery( document ).ready(function( $ ) {
         //revplus
         if($('.box.revplus').css('display') == 'block') {
 
-            var astro_be_revplus_hotel = $.trim($('#astro_be_revplus_hotel').val());
+            var astro_be_revplus_hotel = String($('#astro_be_revplus_hotel').val() || '').trim();
             if (astro_be_revplus_hotel == '') {
                 $error_msg += '- Property name: the field is required.\n';
             } else if (!/^[a-zA-Z0-9-]+$/.test(astro_be_revplus_hotel) && !/^(https?:\/\/)?[a-zA-Z0-9-]+\.reserve-online\.net/.test(astro_be_revplus_hotel)) {
                 $error_msg += '- Property name: enter the name before .reserve-online.net in the booking engine address.\n';
             }
 
-            var astro_be_revplus_htl_code = $.trim($('#astro_be_revplus_htl_code').val());
+            var astro_be_revplus_htl_code = String($('#astro_be_revplus_htl_code').val() || '').trim();
             if (astro_be_revplus_htl_code != '' && !/^[a-zA-Z0-9_-]+$/.test(astro_be_revplus_htl_code)) {
                 $error_msg += '- property: the code can contain letters, digits, - and _ only.\n';
             }
@@ -387,7 +405,7 @@ jQuery( document ).ready(function( $ ) {
         //reservit
         if($('.box.reservit').css('display') == 'block') {
 
-            var astro_be_reservit_hotel = $.trim($('#astro_be_reservit_hotel').val());
+            var astro_be_reservit_hotel = String($('#astro_be_reservit_hotel').val() || '').trim();
             if (astro_be_reservit_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/\/booking\/\d+\/\d+/.test(astro_be_reservit_hotel) && !/[?&](id|custid)=\d+/.test(astro_be_reservit_hotel) && !/^\d+\/\d+$/.test(astro_be_reservit_hotel)) {
@@ -426,7 +444,7 @@ jQuery( document ).ready(function( $ ) {
         //hotelnetsolutions
         if($('.box.hotelnetsolutions').css('display') == 'block') {
 
-            var astro_be_hns_hotel = $.trim($('#astro_be_hotelnetsolutions_hotel').val());
+            var astro_be_hns_hotel = String($('#astro_be_hotelnetsolutions_hotel').val() || '').trim();
             if (astro_be_hns_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/[A-Za-z0-9._-]+/.test(astro_be_hns_hotel)) {
@@ -460,7 +478,7 @@ jQuery( document ).ready(function( $ ) {
         //resnexus
         if($('.box.resnexus').css('display') == 'block') {
 
-            var astro_be_resnexus_hotel = $.trim($('#astro_be_resnexus_hotel').val());
+            var astro_be_resnexus_hotel = String($('#astro_be_resnexus_hotel').val() || '').trim();
             if (astro_be_resnexus_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/\/book\/[A-Fa-f0-9-]{8,}/i.test(astro_be_resnexus_hotel) && !/[?&]uid=[A-Fa-f0-9-]{8,}/i.test(astro_be_resnexus_hotel) && !/^[A-Fa-f0-9-]{8,}$/.test(astro_be_resnexus_hotel)) {
@@ -478,7 +496,7 @@ jQuery( document ).ready(function( $ ) {
         //thinkreservations
         if($('.box.thinkreservations').css('display') == 'block') {
 
-            var astro_be_tr_hotel = $.trim($('#astro_be_thinkreservations_hotel').val());
+            var astro_be_tr_hotel = String($('#astro_be_thinkreservations_hotel').val() || '').trim();
             if (astro_be_tr_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/secure\.thinkreservations\.com\/[A-Za-z0-9._-]+/i.test(astro_be_tr_hotel) && !/^[A-Za-z0-9._-]+$/.test(astro_be_tr_hotel)) {
@@ -496,7 +514,7 @@ jQuery( document ).ready(function( $ ) {
         //ihotelier
         if($('.box.ihotelier').css('display') == 'block') {
 
-            var astro_be_ihotelier_hotel = $.trim($('#astro_be_ihotelier_hotel').val());
+            var astro_be_ihotelier_hotel = String($('#astro_be_ihotelier_hotel').val() || '').trim();
             if (astro_be_ihotelier_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/travelclick\.com\/\d+/i.test(astro_be_ihotelier_hotel) && !/[?&]hotelid=\d+/i.test(astro_be_ihotelier_hotel) && !/^\d+$/.test(astro_be_ihotelier_hotel)) {
@@ -514,7 +532,7 @@ jQuery( document ).ready(function( $ ) {
         //cloudbeds
         if($('.box.cloudbeds').css('display') == 'block') {
 
-            var astro_be_cloudbeds_hotel = $.trim($('#astro_be_cloudbeds_hotel').val());
+            var astro_be_cloudbeds_hotel = String($('#astro_be_cloudbeds_hotel').val() || '').trim();
             if (astro_be_cloudbeds_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[a-z0-9.-]+\.cloudbeds\.com\/([a-z]{2}\/)?reservation\/[A-Za-z0-9_-]+/i.test(astro_be_cloudbeds_hotel)) {
@@ -532,7 +550,7 @@ jQuery( document ).ready(function( $ ) {
         //dedge
         if($('.box.dedge').css('display') == 'block') {
 
-            var astro_be_dedge_hotel = $.trim($('#astro_be_dedge_hotel').val());
+            var astro_be_dedge_hotel = String($('#astro_be_dedge_hotel').val() || '').trim();
             if (astro_be_dedge_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/\/d-edge\/.+\/[a-z]{2}(-[A-Za-z]+)?(-[A-Z]{2})?(\/|$)/.test(astro_be_dedge_hotel) && !/[?&]property=[A-Za-z0-9._-]+/.test(astro_be_dedge_hotel)) {
@@ -566,14 +584,14 @@ jQuery( document ).ready(function( $ ) {
         //roiback
         if($('.box.roiback').css('display') == 'block') {
 
-            var astro_be_roiback_hotel = $.trim($('#astro_be_roiback_hotel').val());
+            var astro_be_roiback_hotel = String($('#astro_be_roiback_hotel').val() || '').trim();
             if (astro_be_roiback_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(astro_be_roiback_hotel)) {
                 $error_msg += '- Booking engine address: enter the address of your booking engine, such as https://reservas.myhotel.com\n';
             }
 
-            var astro_be_roiback_code = $.trim($('#astro_be_roiback_code').val());
+            var astro_be_roiback_code = String($('#astro_be_roiback_code').val() || '').trim();
             if (astro_be_roiback_code == '') {
                 $error_msg += '- Hotel code: the field is required.\n';
             } else if (!/^(hotel_)?[A-Za-z0-9._-]+$/.test(astro_be_roiback_code)) {
@@ -607,7 +625,7 @@ jQuery( document ).ready(function( $ ) {
         //mirai
         if($('.box.mirai').css('display') == 'block') {
 
-            var astro_be_mirai_hotel = $.trim($('#astro_be_mirai_hotel').val());
+            var astro_be_mirai_hotel = String($('#astro_be_mirai_hotel').val() || '').trim();
             if (astro_be_mirai_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/reservation\.mirai\.com\/[A-Za-z0-9_-]+\/.*idtokenprovider=\d+/i.test(astro_be_mirai_hotel) && !/^[A-Za-z0-9_-]+\/\d+$/.test(astro_be_mirai_hotel)) {
@@ -646,7 +664,7 @@ jQuery( document ).ready(function( $ ) {
         //witbooking
         if($('.box.witbooking').css('display') == 'block') {
 
-            var astro_be_witbooking_hotel = $.trim($('#astro_be_witbooking_hotel').val());
+            var astro_be_witbooking_hotel = String($('#astro_be_witbooking_hotel').val() || '').trim();
             if (astro_be_witbooking_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/(([a-z]{2}\/)?hotel\/)?[A-Za-z0-9._-]+/.test(astro_be_witbooking_hotel)) {
@@ -664,7 +682,7 @@ jQuery( document ).ready(function( $ ) {
         //journey
         if($('.box.journey').css('display') == 'block') {
 
-            var astro_be_journey_hotel = $.trim($('#astro_be_journey_hotel').val());
+            var astro_be_journey_hotel = String($('#astro_be_journey_hotel').val() || '').trim();
             if (astro_be_journey_hotel == '') {
                 $error_msg += '- Property name: the field is required.\n';
             } else if (!/^[a-zA-Z0-9-]+$/.test(astro_be_journey_hotel) && !/^(https?:\/\/)?[a-zA-Z0-9-]+\.onejourney\.travel/.test(astro_be_journey_hotel)) {
@@ -682,7 +700,7 @@ jQuery( document ).ready(function( $ ) {
         //bedzzle
         if($('.box.bedzzle').css('display') == 'block') {
 
-            var astro_be_bedzzle_hotel = $.trim($('#astro_be_bedzzle_hotel').val());
+            var astro_be_bedzzle_hotel = String($('#astro_be_bedzzle_hotel').val() || '').trim();
             if (astro_be_bedzzle_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[?&]apikey=[A-Za-z0-9]+/.test(astro_be_bedzzle_hotel) && !/^[A-Za-z0-9]{8,64}$/.test(astro_be_bedzzle_hotel)) {
@@ -721,7 +739,7 @@ jQuery( document ).ready(function( $ ) {
         //krossbooking
         if($('.box.krossbooking').css('display') == 'block') {
 
-            var astro_be_krossbooking_hotel = $.trim($('#astro_be_krossbooking_hotel').val());
+            var astro_be_krossbooking_hotel = String($('#astro_be_krossbooking_hotel').val() || '').trim();
             if (astro_be_krossbooking_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[a-z0-9-]+\.kross\.travel/i.test(astro_be_krossbooking_hotel) && !/data\.krossbooking\.com\/widget\/v\d+\/[a-z0-9-]+\//i.test(astro_be_krossbooking_hotel) && !/^[a-z0-9-]+$/i.test(astro_be_krossbooking_hotel)) {
@@ -760,7 +778,7 @@ jQuery( document ).ready(function( $ ) {
         //pegasus
         if($('.box.pegasus').css('display') == 'block') {
 
-            var astro_be_pegasus_hotel = $.trim($('#astro_be_pegasus_hotel').val());
+            var astro_be_pegasus_hotel = String($('#astro_be_pegasus_hotel').val() || '').trim();
             if (astro_be_pegasus_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[a-z0-9-]+\.book\.pegsbe\.com/i.test(astro_be_pegasus_hotel) && !/^[a-z0-9-]+$/i.test(astro_be_pegasus_hotel)) {
@@ -778,7 +796,7 @@ jQuery( document ).ready(function( $ ) {
         //windsurfer
         if($('.box.windsurfer').css('display') == 'block') {
 
-            var astro_be_windsurfer_hotel = $.trim($('#astro_be_windsurfer_hotel').val());
+            var astro_be_windsurfer_hotel = String($('#astro_be_windsurfer_hotel').val() || '').trim();
             if (astro_be_windsurfer_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[?&]propertyID=\d+/i.test(astro_be_windsurfer_hotel) && !/^\d+$/.test(astro_be_windsurfer_hotel)) {
@@ -796,7 +814,7 @@ jQuery( document ).ready(function( $ ) {
         //arosuite
         if($('.box.arosuite').css('display') == 'block') {
 
-            var astro_be_arosuite_hotel = $.trim($('#astro_be_arosuite_hotel').val());
+            var astro_be_arosuite_hotel = String($('#astro_be_arosuite_hotel').val() || '').trim();
             if (astro_be_arosuite_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?[a-z0-9.-]+\.[a-z0-9-]+\/sites\/[a-z0-9-]+/i.test(astro_be_arosuite_hotel)) {
@@ -814,7 +832,7 @@ jQuery( document ).ready(function( $ ) {
         //avvio
         if($('.box.avvio').css('display') == 'block') {
 
-            var astro_be_avvio_hotel = $.trim($('#astro_be_avvio_hotel').val());
+            var astro_be_avvio_hotel = String($('#astro_be_avvio_hotel').val() || '').trim();
             if (astro_be_avvio_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/\S/.test(astro_be_avvio_hotel)) {
@@ -832,7 +850,7 @@ jQuery( document ).ready(function( $ ) {
         //bookassist
         if($('.box.bookassist').css('display') == 'block') {
 
-            var astro_be_bookassist_hotel = $.trim($('#astro_be_bookassist_hotel').val());
+            var astro_be_bookassist_hotel = String($('#astro_be_bookassist_hotel').val() || '').trim();
             if (astro_be_bookassist_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[?&]hotel_id=\d+/i.test(astro_be_bookassist_hotel) || /^\d+(\/\d+)?$/.test(astro_be_bookassist_hotel))) {
@@ -850,7 +868,7 @@ jQuery( document ).ready(function( $ ) {
         //misterbooking
         if($('.box.misterbooking').css('display') == 'block') {
 
-            var astro_be_misterbooking_hotel = $.trim($('#astro_be_misterbooking_hotel').val());
+            var astro_be_misterbooking_hotel = String($('#astro_be_misterbooking_hotel').val() || '').trim();
             if (astro_be_misterbooking_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[?&]id_etab=[a-z0-9_-]+/i.test(astro_be_misterbooking_hotel) || /^[a-z0-9_-]+$/i.test(astro_be_misterbooking_hotel))) {
@@ -868,7 +886,7 @@ jQuery( document ).ready(function( $ ) {
         //netaffinity
         if($('.box.netaffinity').css('display') == 'block') {
 
-            var astro_be_netaffinity_hotel = $.trim($('#astro_be_netaffinity_hotel').val());
+            var astro_be_netaffinity_hotel = String($('#astro_be_netaffinity_hotel').val() || '').trim();
             if (astro_be_netaffinity_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^https?:\/\/[^\s\/]+\.[^\s\/]+/i.test(astro_be_netaffinity_hotel)) {
@@ -886,7 +904,7 @@ jQuery( document ).ready(function( $ ) {
         //omnibees
         if($('.box.omnibees').css('display') == 'block') {
 
-            var astro_be_omnibees_hotel = $.trim($('#astro_be_omnibees_hotel').val());
+            var astro_be_omnibees_hotel = String($('#astro_be_omnibees_hotel').val() || '').trim();
             if (astro_be_omnibees_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[?&]q=\d+/i.test(astro_be_omnibees_hotel) || /omnibees\.com\/hotel\/\d+/i.test(astro_be_omnibees_hotel) || /^\d+$/.test(astro_be_omnibees_hotel))) {
@@ -901,10 +919,219 @@ jQuery( document ).ready(function( $ ) {
 
         }
 
+        //guestcentric
+        if($('.box.guestcentric').css('display') == 'block') {
+
+            var astro_be_guestcentric_hotel = String($('#astro_be_guestcentric_hotel').val() || '').trim();
+            if (astro_be_guestcentric_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/[?&](gc|apikey)=[a-f0-9]{32}/i.test(astro_be_guestcentric_hotel) || /^[a-f0-9]{32}$/i.test(astro_be_guestcentric_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://hypercommerce.guestcentric.net/?gc=0123456789abcdef0123456789abcdef\n';
+            }
+
+            //GuestCentric receives the children with their ages
+            if ($('#astro_be_guestcentric_children_enable').is(':checked') && !$("#astro_be_guestcentric_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_guestcentric_childage_enable').is(':checked')) {
+                var astro_be_guestcentric_childage_min_value = parseInt( $("#astro_be_guestcentric_childage_min option:selected").val(), 10 );
+                var astro_be_guestcentric_childage_max_value = parseInt( $("#astro_be_guestcentric_childage_max option:selected").val(), 10 );
+                if (astro_be_guestcentric_childage_min_value > astro_be_guestcentric_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'GuestCentric fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //hotelincloud
+        if($('.box.hotelincloud').css('display') == 'block') {
+
+            var astro_be_hotelincloud_hotel = String($('#astro_be_hotelincloud_hotel').val() || '').trim();
+            if (astro_be_hotelincloud_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/\/show\/\d+/.test(astro_be_hotelincloud_hotel) || /^\d+$/.test(astro_be_hotelincloud_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://booking.hotelincloud.com/show/12345\n';
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'HotelinCloud fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //hotellinx
+        if($('.box.hotellinx').css('display') == 'block') {
+
+            var astro_be_hotellinx_hotel = String($('#astro_be_hotellinx_hotel').val() || '').trim();
+            if (astro_be_hotellinx_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(astro_be_hotellinx_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://book.your-hotel.fi\n';
+            }
+
+            var astro_be_hotellinx_hotelcode = String($('#astro_be_hotellinx_hotelcode').val() || '').trim();
+            if (astro_be_hotellinx_hotelcode != '' && !(/^[a-z0-9]{1,10}$/i.test(astro_be_hotellinx_hotelcode) || /[?&]hotelCode=[a-z0-9]+/i.test(astro_be_hotellinx_hotelcode))) {
+                $error_msg += '- Hotel code: enter the number of your hotel, such as 1, or leave it empty.\n';
+            }
+
+            //Hotellinx receives the children with their ages
+            if ($('#astro_be_hotellinx_children_enable').is(':checked') && !$("#astro_be_hotellinx_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_hotellinx_childage_enable').is(':checked')) {
+                var astro_be_hotellinx_childage_min_value = parseInt( $("#astro_be_hotellinx_childage_min option:selected").val(), 10 );
+                var astro_be_hotellinx_childage_max_value = parseInt( $("#astro_be_hotellinx_childage_max option:selected").val(), 10 );
+                if (astro_be_hotellinx_childage_min_value > astro_be_hotellinx_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'Hotellinx fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //hotelspider
+        if($('.box.hotelspider').css('display') == 'block') {
+
+            var astro_be_hotelspider_hotel = String($('#astro_be_hotelspider_hotel').val() || '').trim();
+            if (astro_be_hotelspider_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/reservations\.hotel-spider\.com\/[a-f0-9]{16}/i.test(astro_be_hotelspider_hotel) || /^[a-f0-9]{16}$/i.test(astro_be_hotelspider_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://reservations.hotel-spider.com/0123456789abcdef\n';
+            }
+
+            //Hotel Spider receives the children with their ages
+            if ($('#astro_be_hotelspider_children_enable').is(':checked') && !$("#astro_be_hotelspider_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_hotelspider_childage_enable').is(':checked')) {
+                var astro_be_hotelspider_childage_min_value = parseInt( $("#astro_be_hotelspider_childage_min option:selected").val(), 10 );
+                var astro_be_hotelspider_childage_max_value = parseInt( $("#astro_be_hotelspider_childage_max option:selected").val(), 10 );
+                if (astro_be_hotelspider_childage_min_value > astro_be_hotelspider_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'Hotel Spider fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //mercuriosistemi
+        if($('.box.mercuriosistemi').css('display') == 'block') {
+
+            var astro_be_mercuriosistemi_hotel = String($('#astro_be_mercuriosistemi_hotel').val() || '').trim();
+            if (astro_be_mercuriosistemi_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/booking\.mercuriosistemi\.com\/hotel\/\d+/i.test(astro_be_mercuriosistemi_hotel) || /^\d+$/.test(astro_be_mercuriosistemi_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://booking.mercuriosistemi.com/hotel/1234/it\n';
+            }
+
+            //Mercurio Sistemi receives the children with their ages
+            if ($('#astro_be_mercuriosistemi_children_enable').is(':checked') && !$("#astro_be_mercuriosistemi_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_mercuriosistemi_childage_enable').is(':checked')) {
+                var astro_be_mercuriosistemi_childage_min_value = parseInt( $("#astro_be_mercuriosistemi_childage_min option:selected").val(), 10 );
+                var astro_be_mercuriosistemi_childage_max_value = parseInt( $("#astro_be_mercuriosistemi_childage_max option:selected").val(), 10 );
+                if (astro_be_mercuriosistemi_childage_min_value > astro_be_mercuriosistemi_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'Mercurio Sistemi fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //obehotel
+        if($('.box.obehotel').css('display') == 'block') {
+
+            var astro_be_obehotel_hotel = String($('#astro_be_obehotel_hotel').val() || '').trim();
+            if (astro_be_obehotel_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/obehotel\.com\/[a-z0-9_]+\.php\?.*hotel=[a-z0-9]{8}/i.test(astro_be_obehotel_hotel) || /^https?:\/\/[a-z0-9.-]+\/([a-z]{2}\/)?booking\/property\?.*id=\d+/i.test(astro_be_obehotel_hotel) || /^[a-z0-9]{8}$/i.test(astro_be_obehotel_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://booking.obehotel.com/step1.php?hotel=ABCD1234\n';
+            }
+
+            //Obehotel receives the children with their ages
+            if ($('#astro_be_obehotel_children_enable').is(':checked') && !$("#astro_be_obehotel_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_obehotel_childage_enable').is(':checked')) {
+                var astro_be_obehotel_childage_min_value = parseInt( $("#astro_be_obehotel_childage_min option:selected").val(), 10 );
+                var astro_be_obehotel_childage_max_value = parseInt( $("#astro_be_obehotel_childage_max option:selected").val(), 10 );
+                if (astro_be_obehotel_childage_min_value > astro_be_obehotel_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'Obehotel fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
+        //syshotel
+        if($('.box.syshotel').css('display') == 'block') {
+
+            var astro_be_syshotel_hotel = String($('#astro_be_syshotel_hotel').val() || '').trim();
+            if (astro_be_syshotel_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/pay\.syshotelonline\.it\/[a-z0-9_]+\/.*[?&]hotel=\d+/i.test(astro_be_syshotel_hotel) && /[?&]stile=[a-z0-9_.\-]+\.css/i.test(astro_be_syshotel_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css\n';
+            }
+
+            //SysHotel On Line receives the children with their ages
+            if ($('#astro_be_syshotel_children_enable').is(':checked') && !$("#astro_be_syshotel_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_syshotel_childage_enable').is(':checked')) {
+                var astro_be_syshotel_childage_min_value = parseInt( $("#astro_be_syshotel_childage_min option:selected").val(), 10 );
+                var astro_be_syshotel_childage_max_value = parseInt( $("#astro_be_syshotel_childage_max option:selected").val(), 10 );
+                if (astro_be_syshotel_childage_min_value > astro_be_syshotel_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'SysHotel On Line fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
         //secureholiday
         if($('.box.secureholiday').css('display') == 'block') {
 
-            var astro_be_secureholiday_hotel = $.trim($('#astro_be_secureholiday_hotel').val());
+            var astro_be_secureholiday_hotel = String($('#astro_be_secureholiday_hotel').val() || '').trim();
             if (astro_be_secureholiday_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/secureholiday\.net\/[a-z]{2}\/\d+/i.test(astro_be_secureholiday_hotel) || /^\d+$/.test(astro_be_secureholiday_hotel))) {
@@ -922,7 +1149,7 @@ jQuery( document ).ready(function( $ ) {
         //seekda
         if($('.box.seekda').css('display') == 'block') {
 
-            var astro_be_seekda_hotel = $.trim($('#astro_be_seekda_hotel').val());
+            var astro_be_seekda_hotel = String($('#astro_be_seekda_hotel').val() || '').trim();
             if (astro_be_seekda_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[a-z0-9-]+\.officialbookings\.com/i.test(astro_be_seekda_hotel) || /ibe\.seekda\.com\/dsr\/[a-z0-9-]+/i.test(astro_be_seekda_hotel) || /^[a-z0-9-]+$/i.test(astro_be_seekda_hotel))) {
@@ -940,7 +1167,7 @@ jQuery( document ).ready(function( $ ) {
         //bookyourstay
         if($('.box.bookyourstay').css('display') == 'block') {
 
-            var astro_be_bookyourstay_hotel = $.trim($('#astro_be_bookyourstay_hotel').val());
+            var astro_be_bookyourstay_hotel = String($('#astro_be_bookyourstay_hotel').val() || '').trim();
             if (astro_be_bookyourstay_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!((/[a-z0-9-]+\.bookyourstay\.eu/i.test(astro_be_bookyourstay_hotel) && /hotelcode=[a-z0-9]+|\/booking\/[a-z0-9]+\//i.test(astro_be_bookyourstay_hotel)) || /^[a-z0-9-]+\/[a-z0-9]+$/i.test(astro_be_bookyourstay_hotel))) {
@@ -958,7 +1185,7 @@ jQuery( document ).ready(function( $ ) {
         //eviivo
         if($('.box.eviivo').css('display') == 'block') {
 
-            var astro_be_eviivo_hotel = $.trim($('#astro_be_eviivo_hotel').val());
+            var astro_be_eviivo_hotel = String($('#astro_be_eviivo_hotel').val() || '').trim();
             if (astro_be_eviivo_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/via\.eviivo\.com\/[^\s?#]+/i.test(astro_be_eviivo_hotel) || /^[a-z0-9_-]+$/i.test(astro_be_eviivo_hotel))) {
@@ -976,7 +1203,7 @@ jQuery( document ).ready(function( $ ) {
         //freetobook
         if($('.box.freetobook').css('display') == 'block') {
 
-            var astro_be_freetobook_hotel = $.trim($('#astro_be_freetobook_hotel').val());
+            var astro_be_freetobook_hotel = String($('#astro_be_freetobook_hotel').val() || '').trim();
             if (astro_be_freetobook_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[?&]w_tkn=[a-z0-9]+/i.test(astro_be_freetobook_hotel) || /booking-directly\.com\/widgets\/[a-z0-9]+/i.test(astro_be_freetobook_hotel) || /^[a-z0-9]{20,}$/i.test(astro_be_freetobook_hotel))) {
@@ -994,7 +1221,7 @@ jQuery( document ).ready(function( $ ) {
         //smartness
         if($('.box.smartness').css('display') == 'block') {
 
-            var astro_be_smartness_hotel = $.trim($('#astro_be_smartness_hotel').val());
+            var astro_be_smartness_hotel = String($('#astro_be_smartness_hotel').val() || '').trim();
             if (astro_be_smartness_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(astro_be_smartness_hotel))) {
@@ -1012,7 +1239,7 @@ jQuery( document ).ready(function( $ ) {
         //techotel
         if($('.box.techotel').css('display') == 'block') {
 
-            var astro_be_techotel_hotel = $.trim($('#astro_be_techotel_hotel').val());
+            var astro_be_techotel_hotel = String($('#astro_be_techotel_hotel').val() || '').trim();
             if (astro_be_techotel_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/^https?:\/\/[^\s\/]+\.[^\s\/]+\/\S+/i.test(astro_be_techotel_hotel))) {
@@ -1030,7 +1257,7 @@ jQuery( document ).ready(function( $ ) {
         //slope
         if($('.box.slope').css('display') == 'block') {
 
-            var astro_be_slope_hotel = $.trim($('#astro_be_slope_hotel').val());
+            var astro_be_slope_hotel = String($('#astro_be_slope_hotel').val() || '').trim();
             if (astro_be_slope_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(astro_be_slope_hotel)) {
@@ -1048,7 +1275,7 @@ jQuery( document ).ready(function( $ ) {
         //dirs21
         if($('.box.dirs21').css('display') == 'block') {
 
-            var astro_be_dirs21_hotel = $.trim($('#astro_be_dirs21_hotel').val());
+            var astro_be_dirs21_hotel = String($('#astro_be_dirs21_hotel').val() || '').trim();
             if (astro_be_dirs21_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/reservation\.one\.dirs21\.de\/[a-z0-9-]+/i.test(astro_be_dirs21_hotel) || /dirs21\.de\/channels\/[a-z0-9-]+/i.test(astro_be_dirs21_hotel) || /^[a-z0-9-]+$/i.test(astro_be_dirs21_hotel))) {
@@ -1087,7 +1314,7 @@ jQuery( document ).ready(function( $ ) {
         //bookvisit
         if($('.box.bookvisit').css('display') == 'block') {
 
-            var astro_be_bookvisit_hotel = $.trim($('#astro_be_bookvisit_hotel').val());
+            var astro_be_bookvisit_hotel = String($('#astro_be_bookvisit_hotel').val() || '').trim();
             if (astro_be_bookvisit_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/[?&]channelid=[0-9a-f-]{36}/i.test(astro_be_bookvisit_hotel) || /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(astro_be_bookvisit_hotel))) {
@@ -1126,7 +1353,7 @@ jQuery( document ).ready(function( $ ) {
         //profitroom
         if($('.box.profitroom').css('display') == 'block') {
 
-            var astro_be_profitroom_hotel = $.trim($('#astro_be_profitroom_hotel').val());
+            var astro_be_profitroom_hotel = String($('#astro_be_profitroom_hotel').val() || '').trim();
             if (astro_be_profitroom_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/\/[a-z]{2}(-[a-z]{2})?\/[a-z0-9]+\/(pricelist|offer|room)/i.test(astro_be_profitroom_hotel) || /upperbooking\.com\/[a-z0-9]+/i.test(astro_be_profitroom_hotel) || /^[a-z0-9]+$/i.test(astro_be_profitroom_hotel))) {
@@ -1134,7 +1361,7 @@ jQuery( document ).ready(function( $ ) {
             }
 
             //Profitroom receives the children in the age ranges of the hotel
-            if ($('#astro_be_profitroom_children_enable').is(':checked') && !/^\s*\d{1,2}\s*-\s*\d{1,2}\s*(,\s*\d{1,2}\s*-\s*\d{1,2}\s*)*$/.test($.trim($('#astro_be_profitroom_children_ranges').val()))) {
+            if ($('#astro_be_profitroom_children_enable').is(':checked') && !/^\s*\d{1,2}\s*-\s*\d{1,2}\s*(,\s*\d{1,2}\s*-\s*\d{1,2}\s*)*$/.test(String($('#astro_be_profitroom_children_ranges').val() || '').trim())) {
                 $error_msg += '- Children age ranges: enter the age ranges of the children set for the hotel, such as 0-2,3-11,12-14.\n';
             }
 
@@ -1170,7 +1397,7 @@ jQuery( document ).ready(function( $ ) {
         //sirvoy
         if($('.box.sirvoy').css('display') == 'block') {
 
-            var astro_be_sirvoy_hotel = $.trim($('#astro_be_sirvoy_hotel').val());
+            var astro_be_sirvoy_hotel = String($('#astro_be_sirvoy_hotel').val() || '').trim();
             if (astro_be_sirvoy_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!(/^https?:\/\/[^\s\/]+\.[^\s\/]+/i.test(astro_be_sirvoy_hotel))) {
@@ -1188,7 +1415,7 @@ jQuery( document ).ready(function( $ ) {
         //bookingdesigner
         if($('.box.bookingdesigner').css('display') == 'block') {
 
-            var astro_be_bookingdesigner_hotel = $.trim($('#astro_be_bookingdesigner_hotel').val());
+            var astro_be_bookingdesigner_hotel = String($('#astro_be_bookingdesigner_hotel').val() || '').trim();
             if (astro_be_bookingdesigner_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/^(https?:\/\/)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}([\/?#]|$)/i.test(astro_be_bookingdesigner_hotel)) {
@@ -1227,7 +1454,7 @@ jQuery( document ).ready(function( $ ) {
         //ermeshotels
         if($('.box.ermeshotels').css('display') == 'block') {
 
-            var astro_be_ermeshotels_hotel = $.trim($('#astro_be_ermeshotels_hotel').val());
+            var astro_be_ermeshotels_hotel = String($('#astro_be_ermeshotels_hotel').val() || '').trim();
             if (astro_be_ermeshotels_hotel == '') {
                 $error_msg += '- Booking engine address: the field is required.\n';
             } else if (!/book\.ermeshotels\.com\/hotel\/\d+\/channel\/\d+/i.test(astro_be_ermeshotels_hotel) && !/^\d+\/\d+$/.test(astro_be_ermeshotels_hotel)) {
@@ -1266,14 +1493,14 @@ jQuery( document ).ready(function( $ ) {
         //guestline
         if($('.box.guestline').css('display') == 'block') {
 
-            var astro_be_guestline_site = $.trim($('#astro_be_guestline_site').val());
+            var astro_be_guestline_site = String($('#astro_be_guestline_site').val() || '').trim();
             if (astro_be_guestline_site == '') {
                 $error_msg += '- Site code: the field is required.\n';
             } else if (!/^[a-zA-Z0-9-]+$/.test(astro_be_guestline_site) && !/guestline\.(app|net)/i.test(astro_be_guestline_site)) {
                 $error_msg += '- Site code: enter the code before /availability in the booking engine address.\n';
             }
 
-            var astro_be_guestline_hotel = $.trim($('#astro_be_guestline_hotel').val());
+            var astro_be_guestline_hotel = String($('#astro_be_guestline_hotel').val() || '').trim();
             if (astro_be_guestline_hotel == '') {
                 $error_msg += '- hotel: the field is required.\n';
             } else if (!/^[a-zA-Z0-9-]+$/.test(astro_be_guestline_hotel) && !/[?&]hotel=[a-zA-Z0-9-]+/i.test(astro_be_guestline_hotel)) {
@@ -1291,7 +1518,7 @@ jQuery( document ).ready(function( $ ) {
         //siteminder
         if($('.box.siteminder').css('display') == 'block') {
 
-            var astro_be_siteminder_hotel = $.trim($('#astro_be_siteminder_hotel').val());
+            var astro_be_siteminder_hotel = String($('#astro_be_siteminder_hotel').val() || '').trim();
             if (astro_be_siteminder_hotel == '') {
                 $error_msg += '- Property name: the field is required.\n';
             } else if (!/^[a-zA-Z0-9-]+$/.test(astro_be_siteminder_hotel) && !/\/properties\/[a-zA-Z0-9-]+/.test(astro_be_siteminder_hotel)) {
@@ -1306,13 +1533,44 @@ jQuery( document ).ready(function( $ ) {
 
         }
 
+        //roomcloud
+        if($('.box.roomcloud').css('display') == 'block') {
+
+            var astro_be_roomcloud_hotel = String($('#astro_be_roomcloud_hotel').val() || '').trim();
+            if (astro_be_roomcloud_hotel == '') {
+                $error_msg += '- Booking engine address: the field is required.\n';
+            } else if (!(/[?&]hotel=\d+/i.test(astro_be_roomcloud_hotel) || /^\d+$/.test(astro_be_roomcloud_hotel))) {
+                $error_msg += '- Booking engine address: enter the whole address of your booking engine, such as https://booking.roomcloud.net/be/se2/hotel.jsp?hotel=1234\n';
+            }
+
+            //RoomCloud receives the children with their ages
+            if ($('#astro_be_roomcloud_children_enable').is(':checked') && !$("#astro_be_roomcloud_childage_enable").is(":checked")) {
+                $error_msg += '- children age: it must be enabled when children are enabled.\n';
+            }
+
+            if ($('#astro_be_roomcloud_childage_enable').is(':checked')) {
+                var astro_be_roomcloud_childage_min_value = parseInt( $("#astro_be_roomcloud_childage_min option:selected").val(), 10 );
+                var astro_be_roomcloud_childage_max_value = parseInt( $("#astro_be_roomcloud_childage_max option:selected").val(), 10 );
+                if (astro_be_roomcloud_childage_min_value > astro_be_roomcloud_childage_max_value) {
+                    $error_msg += '- children age: min child age value is greater than max value.\n';
+                }
+            }
+
+            if ($error_msg != '') {
+                $error_msg = 'RoomCloud fields errors:\n' + $error_msg;
+                alert($error_msg);
+                return false;
+            }
+
+        }
+
         //synxis
         if($('.box.synxis').css('display') == 'block') {
 
             var astro_be_synxis_codes = [['hotel', 'astro_be_synxis_hotel'], ['chain', 'astro_be_synxis_chain']];
             for (var s = 0; s < astro_be_synxis_codes.length; s++) {
                 var astro_be_synxis_label = astro_be_synxis_codes[s][0];
-                var astro_be_synxis_value = $.trim($('#' + astro_be_synxis_codes[s][1]).val());
+                var astro_be_synxis_value = String($('#' + astro_be_synxis_codes[s][1]).val() || '').trim();
                 if (astro_be_synxis_value == '') {
                     $error_msg += '- ' + astro_be_synxis_label + ': the field is required.\n';
                 } else if (!/^\d+$/.test(astro_be_synxis_value) && !(new RegExp('[?&]' + astro_be_synxis_label + '=\\d+', 'i')).test(astro_be_synxis_value)) {
@@ -1347,14 +1605,14 @@ jQuery( document ).ready(function( $ ) {
         //scidoo
         if($('.box.scidoo').css('display') == 'block') {
 
-            var astro_be_scidoo_cod = $.trim($('#astro_be_scidoo_cod').val());
+            var astro_be_scidoo_cod = String($('#astro_be_scidoo_cod').val() || '').trim();
             if (astro_be_scidoo_cod == '') {
                 $error_msg += '- cod: the field is required.\n';
             } else if (!/^\d+$/.test(astro_be_scidoo_cod) && !/[?&]cod=\d+/.test(astro_be_scidoo_cod)) {
                 $error_msg += '- cod: enter the number after cod= in the booking engine address.\n';
             }
 
-            var astro_be_scidoo_IDsotto_struttura = $.trim($('#astro_be_scidoo_IDsotto_struttura').val());
+            var astro_be_scidoo_IDsotto_struttura = String($('#astro_be_scidoo_IDsotto_struttura').val() || '').trim();
             if (astro_be_scidoo_IDsotto_struttura != '' && !/^\d+$/.test(astro_be_scidoo_IDsotto_struttura)) {
                 $error_msg += '- IDsotto_struttura: the value must be a number.\n';
             }

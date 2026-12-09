@@ -71,6 +71,7 @@ $option_group = ASTRO_BE_PREFIX . $tab;
                                                 'blastness' => 'Blastness',
                                                 'bookassist' => 'Bookassist',
                                                 'bookingdesigner' => 'Booking Designer',
+                                                'bookingevolution' => 'Booking Evolution',
                                                 'bookingexpert' => 'Booking Expert',
                                                 'bookvisit' => 'Bookvisit',
                                                 'bookyourstay' => 'BookYourStay',
@@ -82,16 +83,22 @@ $option_group = ASTRO_BE_PREFIX . $tab;
                                                 'ermeshotels' => 'ErmesHotels',
                                                 'eviivo' => 'eviivo',
                                                 'freetobook' => 'freetobook',
+                                                'guestcentric' => 'GuestCentric',
                                                 'guestline' => 'Guestline',
+                                                'hotelincloud' => 'HotelinCloud',
+                                                'hotellinx' => 'Hotellinx',
                                                 'hotelnetsolutions' => 'HotelNetSolutions (OnePageBooking)',
+                                                'hotelspider' => 'Hotel Spider',
                                                 'iperbooking' => 'Iperbooking',
                                                 'journey' => 'Journey',
                                                 'krossbooking' => 'Kross Booking',
+                                                'mercuriosistemi' => 'Mercurio Sistemi',
                                                 'mews' => 'Mews',
                                                 'mirai' => 'Mirai',
                                                 'misterbooking' => 'Misterbooking',
                                                 'myguestcare' => 'MyGuestCare',
                                                 'netaffinity' => 'Net Affinity',
+                                                'obehotel' => 'Obehotel',
                                                 'octorate' => 'Octorate',
                                                 'omnibees' => 'Omnibees',
                                                 'passepartout' => 'Passepartout',
@@ -101,6 +108,7 @@ $option_group = ASTRO_BE_PREFIX . $tab;
                                                 'resnexus' => 'ResNexus',
                                                 'revplus' => 'RevPlus (WebHotelier)',
                                                 'roiback' => 'Roiback',
+                                                'roomcloud' => 'RoomCloud',
                                                 'synxis' => 'Sabre SynXis',
                                                 'scidoo' => 'Scidoo',
                                                 'secureholiday' => 'Secure Holiday',
@@ -110,6 +118,7 @@ $option_group = ASTRO_BE_PREFIX . $tab;
                                                 'siteminder' => 'SiteMinder',
                                                 'slope' => 'Slope',
                                                 'smartness' => 'Smartness',
+                                                'syshotel' => 'SysHotel On Line',
                                                 'techotel' => 'TecHotel (Picasso Online)',
                                                 'thinkreservations' => 'ThinkReservations',
                                                 'verticalbooking' => 'Vertical Booking',
@@ -168,6 +177,9 @@ $option_group = ASTRO_BE_PREFIX . $tab;
         //bookingdesigner
         include('tab-settings-bookingdesigner.php');
 
+        //bookingevolution
+        include('tab-settings-bookingevolution.php');
+
         //bookingexpert
         include('tab-settings-bookingexpert.php');
 
@@ -201,11 +213,23 @@ $option_group = ASTRO_BE_PREFIX . $tab;
         //freetobook
         include('tab-settings-freetobook.php');
 
+        //guestcentric
+        include('tab-settings-guestcentric.php');
+
         //guestline
         include('tab-settings-guestline.php');
 
+        //hotelincloud
+        include('tab-settings-hotelincloud.php');
+
+        //hotellinx
+        include('tab-settings-hotellinx.php');
+
         //hotelnetsolutions
         include('tab-settings-hotelnetsolutions.php');
+
+        //hotelspider
+        include('tab-settings-hotelspider.php');
 
         //iperbooking
         include('tab-settings-iperbooking.php');
@@ -215,6 +239,9 @@ $option_group = ASTRO_BE_PREFIX . $tab;
 
         //krossbooking
         include('tab-settings-krossbooking.php');
+
+        //mercuriosistemi
+        include('tab-settings-mercuriosistemi.php');
 
         //mews
         include('tab-settings-mews.php');
@@ -230,6 +257,9 @@ $option_group = ASTRO_BE_PREFIX . $tab;
 
         //netaffinity
         include('tab-settings-netaffinity.php');
+
+        //obehotel
+        include('tab-settings-obehotel.php');
 
         //octorate
         include('tab-settings-octorate.php');
@@ -258,6 +288,9 @@ $option_group = ASTRO_BE_PREFIX . $tab;
         //roiback
         include('tab-settings-roiback.php');
 
+        //roomcloud
+        include('tab-settings-roomcloud.php');
+
         //synxis
         include('tab-settings-synxis.php');
 
@@ -284,6 +317,9 @@ $option_group = ASTRO_BE_PREFIX . $tab;
 
         //smartness
         include('tab-settings-smartness.php');
+
+        //syshotel
+        include('tab-settings-syshotel.php');
 
         //techotel
         include('tab-settings-techotel.php');

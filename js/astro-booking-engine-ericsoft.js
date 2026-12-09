@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Ericsoft
      */
-    $(".astro_be_form_ericsoft").submit(function(){
+    $(".astro_be_form_ericsoft").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         $(this).find('#astro_be_form_ericsoft_arrival').val(checkin_date);

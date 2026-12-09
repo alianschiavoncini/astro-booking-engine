@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * BeGenius
      */
-    $(".astro_be_form_begenius").submit(function(){
+    $(".astro_be_form_begenius").on( 'submit', function(){
 
         //BeGenius is a single page application: the search goes in the URL fragment
         //(#room/1/<params>), serialized with $.param() exactly as the booking engine does
@@ -39,7 +39,7 @@ jQuery( document ).ready(function( $ ) {
             checkin: checkin_date_arr[2] + '/' + checkin_date_arr[1] + '/' + checkin_date_arr[0],
             checkout: checkout_date_arr[2] + '/' + checkout_date_arr[1] + '/' + checkout_date_arr[0],
             rooms: [ room ],
-            code: coupon.length ? String(coupon.val()).trim() : '',
+            code: coupon.length ? String(coupon.val() || '').trim() : '',
             rid: ''
         };
 

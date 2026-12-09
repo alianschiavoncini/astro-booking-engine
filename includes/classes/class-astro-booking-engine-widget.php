@@ -40,7 +40,7 @@ if (!class_exists('Astro_BE_Widget')) {
                 echo wp_kses_post( $args['before_title'] ) . esc_html( $title ) . wp_kses_post( $args['after_title'] );
             }
 
-            echo do_shortcode('[astro-booking-engine]');
+            echo astro_be_shortcode_output(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by the plugin templates, escaped there.
 
             // This is where you run the code and display the output
             echo wp_kses_post( $args['after_widget'] );

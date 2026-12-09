@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * ErmesHotels
      */
-    $(".astro_be_form_ermeshotels").submit(function(){
+    $(".astro_be_form_ermeshotels").on( 'submit', function(){
 
         var form = $(this);
 
@@ -31,7 +31,7 @@ jQuery( document ).ready(function( $ ) {
             empty.push(ages);
         }
         var promo = form.find('input[name="promocode"]');
-        if (promo.length && $.trim(promo.val()) === '') {
+        if (promo.length && String(promo.val() || '').trim() === '') {
             empty.push(promo);
         }
         $.each(empty, function(i, field) {

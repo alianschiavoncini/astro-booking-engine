@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Iperbooking
      */
-    $(".astro_be_form_iperbooking").submit(function(){
+    $(".astro_be_form_iperbooking").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         var checkin_date_arr = checkin_date.split('-');

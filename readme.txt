@@ -2,8 +2,8 @@
 Contributors: alian
 Tags: booking engine, hotel booking, hotel widget, hotel booking engine, booking widget
 Requires at least: 6.0.1
-Tested up to: 7.1
-Stable tag: 2.9.1
+Tested up to: 7.2
+Stable tag: 2.10.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -38,63 +38,72 @@ The form is <strong>independent from the provider</strong>. If you change bookin
 
 Astro Booking Engine is not a booking engine: it needs an active contract with one of the providers listed below.
 
-<strong>Supported hotel booking engine providers</strong>, in alphabetical order:
+<strong>Supported hotel booking engine providers</strong>, in alphabetical order, with the privacy policy and the terms of each provider (see External services below):
 <ul>
-    <li><a href="https://www.hotelcinquestelle.cloud/en/">5Stelle</a> (Italy)</li>
-    <li><a href="https://amadeus-hospitality.com/">Amadeus iHotelier (TravelClick)</a> (Spain)</li>
-    <li><a href="https://www.arodigitalstrategy.com/">Aro Suite</a> (Ireland)</li>
-    <li><a href="https://www.theaccessgroup.com/en-gb/our-brands/allora-avvio/">Avvio</a> (Ireland)</li>
-    <li><a href="https://www.beddy.io/">Beddy</a> (Italy)</li>
-    <li><a href="https://www.bedzzle.com/">Bedzzle</a> (Italy)</li>
-    <li><a href="http://www.begenius.it/">BeGenius</a> (Italy)</li>
-    <li><a href="https://www.blastness.com/">Blastness</a> (Italy)</li>
-    <li><a href="https://bookassist.com/">Bookassist</a> (Ireland)</li>
-    <li><a href="https://www.bookingdesigner.com/">Booking Designer</a> (Italy)</li>
-    <li><a href="https://bookingexpert.com/">Booking Expert</a> (Italy)</li>
-    <li><a href="https://bookvisit.com/">Bookvisit</a> (Sweden)</li>
-    <li><a href="https://www.spectra-systems.com/en/products/bookyourstay-online-booking-platform/">BookYourStay</a> (Denmark)</li>
-    <li><a href="https://www.cloudbeds.com/">Cloudbeds</a> (United States)</li>
-    <li><a href="https://www.datasistemi.eu/">Data Sistemi</a> (Italy)</li>
-    <li><a href="https://www.d-edge.com/">D-EDGE</a> (France)</li>
-    <li><a href="https://www.dirs21.de/">DIRS21</a> (Germany)</li>
-    <li><a href="https://www.ericsoft.com/">Ericsoft</a> (Italy)</li>
-    <li><a href="https://ermeshotels.com/">ErmesHotels</a> (Italy)</li>
-    <li><a href="https://eviivo.com/">eviivo</a> (United Kingdom)</li>
-    <li><a href="https://en.freetobook.com/">freetobook</a> (United Kingdom)</li>
-    <li><a href="https://www.guestline.com/">Guestline</a> (United Kingdom)</li>
-    <li><a href="https://hotelnetsolutions.de/en/">HotelNetSolutions (OnePageBooking)</a> (Germany)</li>
-    <li><a href="https://www.iperbooking.com/">Iperbooking</a> (Italy)</li>
-    <li><a href="https://journey.travel/">Journey</a> (United Kingdom)</li>
-    <li><a href="https://www.krossbooking.com/">Kross Booking</a> (Italy)</li>
-    <li><a href="https://www.mews.com/">Mews</a> (Netherlands)</li>
-    <li><a href="https://www.mirai.com/">Mirai</a> (Spain)</li>
-    <li><a href="https://www.misterbooking.net/">Misterbooking</a> (France)</li>
-    <li><a href="https://www.mycomp.it/">MyGuestCare</a> (Italy)</li>
-    <li><a href="https://www.netaffinity.com/">Net Affinity</a> (Ireland)</li>
-    <li><a href="https://www.octorate.com/">Octorate</a> (Italy)</li>
-    <li><a href="https://omnibees.com/">Omnibees</a> (Brazil)</li>
-    <li><a href="https://www.passepartout.net/">Passepartout</a> (San Marino)</li>
-    <li><a href="https://www.cendyn.com/">Pegasus</a> (United States)</li>
-    <li><a href="https://www.profitroom.com/">Profitroom</a> (Poland)</li>
-    <li><a href="https://www.reservit.com/">Reservit</a> (France)</li>
-    <li><a href="https://resnexus.com/">ResNexus</a> (United States)</li>
-    <li><a href="https://www.revplus.com/">RevPlus (WebHotelier)</a> (Greece)</li>
-    <li><a href="https://www.roiback.com/">Roiback</a> (Spain)</li>
-    <li><a href="https://www.sabre.com/products/hospitality/">Sabre SynXis</a> (United States)</li>
-    <li><a href="https://www.scidoo.com/">Scidoo</a> (Italy)</li>
-    <li><a href="https://www.ctoutvert.com/">Secure Holiday</a> (France)</li>
-    <li><a href="https://www.seekda.com/">Seekda</a> (Austria)</li>
-    <li><a href="https://www.simplebooking.travel/">Simple Booking</a> (Italy)</li>
-    <li><a href="https://sirvoy.com/">Sirvoy</a> (Sweden)</li>
-    <li><a href="https://www.siteminder.com/">SiteMinder</a> (Australia)</li>
-    <li><a href="https://www.slope.it/">Slope</a> (Italy)</li>
-    <li><a href="https://www.smartness.com/">Smartness</a> (Italy)</li>
-    <li><a href="https://techotel.dk/">TecHotel (Picasso Online)</a> (Denmark)</li>
-    <li><a href="https://www.thinkreservations.com/">ThinkReservations</a> (United States)</li>
-    <li><a href="https://www.verticalbooking.com/en/home/">Vertical Booking</a> (Italy)</li>
-    <li><a href="https://www.theaccessgroup.com/en-gb/our-brands/shr/">Windsurfer CRS</a> (United States)</li>
-    <li><a href="https://www.witbooking.com/">Witbooking</a> (Spain)</li>
-    <li><a href="https://wubook.net/">WuBook</a> (Italy)</li>
+    <li><a href="https://www.hotelcinquestelle.cloud/en/">5Stelle</a> (Italy): <a href="https://www.zucchetti.it/it/cms/service/privacy.html">privacy</a></li>
+    <li><a href="https://amadeus-hospitality.com/">Amadeus iHotelier (TravelClick)</a> (Spain): <a href="https://www.amadeus-hospitality.com/privacy-policy">privacy</a>, <a href="https://www.amadeus-hospitality.com/legal/">terms</a></li>
+    <li><a href="https://www.arodigitalstrategy.com/">Aro Suite</a> (Ireland): <a href="https://www.arodigitalstrategy.com/privacy-policy">privacy</a></li>
+    <li><a href="https://www.theaccessgroup.com/en-gb/our-brands/allora-avvio/">Avvio</a> (Ireland): <a href="https://www.theaccessgroup.com/en-gb/privacy-notice/">privacy</a></li>
+    <li><a href="https://www.beddy.io/">Beddy</a> (Italy): <a href="https://www.zucchetti.it/website/cms/privacy.html">privacy</a></li>
+    <li><a href="https://www.bedzzle.com/">Bedzzle</a> (Italy): <a href="https://www.zucchetti.it/website/cms/privacy.html">privacy</a></li>
+    <li><a href="http://www.begenius.it/">BeGenius</a> (Italy): no privacy policy published</li>
+    <li><a href="https://www.blastness.com/">Blastness</a> (Italy): <a href="https://www.blastness.com/it/privacy">privacy</a></li>
+    <li><a href="https://bookassist.com/">Bookassist</a> (Ireland): <a href="https://bookassist.com/privacy-policy">privacy</a></li>
+    <li><a href="https://www.bookingdesigner.com/">Booking Designer</a> (Italy): <a href="https://www.bookingdesigner.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.tosom.it/">Booking Evolution</a> (Italy): no privacy policy published</li>
+    <li><a href="https://bookingexpert.com/">Booking Expert</a> (Italy): <a href="https://bookingexpert.com/privacy">privacy</a></li>
+    <li><a href="https://bookvisit.com/">Bookvisit</a> (Sweden): <a href="https://bookvisit.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.spectra-systems.com/en/products/bookyourstay-online-booking-platform/">BookYourStay</a> (Denmark): <a href="https://www.spectra-systems.com/en/contact/privacy/">privacy</a></li>
+    <li><a href="https://www.cloudbeds.com/">Cloudbeds</a> (United States): <a href="https://www.cloudbeds.com/privacy-policy/">privacy</a>, <a href="https://www.cloudbeds.com/terms/">terms</a></li>
+    <li><a href="https://www.datasistemi.eu/">Data Sistemi</a> (Italy): <a href="https://www.datasistemi.eu/privacy-policy.html">privacy</a></li>
+    <li><a href="https://www.d-edge.com/">D-EDGE</a> (France): <a href="https://www.d-edge.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.dirs21.de/">DIRS21</a> (Germany): <a href="https://www.dirs21.de/disclaimer/">privacy</a></li>
+    <li><a href="https://www.ericsoft.com/">Ericsoft</a> (Italy): <a href="https://cms-cdn.ericsoft.com/cms/site/resources/6183/56339/6ac93f723e3ba6560cc846db875ff73e/Informativa%20Privacy%20ENG.pdf">privacy</a></li>
+    <li><a href="https://ermeshotels.com/">ErmesHotels</a> (Italy): <a href="https://ermeshotels.com/informativa-sulla-privacy/">privacy</a></li>
+    <li><a href="https://eviivo.com/">eviivo</a> (United Kingdom): <a href="https://eviivo.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://en.freetobook.com/">freetobook</a> (United Kingdom): <a href="https://en.freetobook.com/guest-privacy-policy/">privacy</a></li>
+    <li><a href="https://guestcentric.com/">GuestCentric</a> (Portugal): <a href="https://guestcentric.com/legal/">privacy</a></li>
+    <li><a href="https://www.guestline.com/">Guestline</a> (United Kingdom): <a href="https://www.theaccessgroup.com/en-gb/privacy-notice/">privacy</a></li>
+    <li><a href="https://www.teamsystem.com/horeca/ts-hospitality/">HotelinCloud</a> (Italy): <a href="https://www.teamsystem.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.vitec-hotellinx.com/">Hotellinx</a> (Finland): <a href="https://www.vitecsoftware.com/en/privacy-policy">privacy</a></li>
+    <li><a href="https://hotelnetsolutions.de/en/">HotelNetSolutions (OnePageBooking)</a> (Germany): <a href="https://hotelnetsolutions.de/en/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.hotel-spider.com/">Hotel Spider</a> (Switzerland): <a href="https://www.hotel-spider.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.iperbooking.com/">Iperbooking</a> (Italy): <a href="https://www.iperbooking.com/privacy.cfm">privacy</a></li>
+    <li><a href="https://journey.travel/">Journey</a> (United Kingdom): <a href="https://journey.travel/terms-policies/privacy-policy">privacy</a>, <a href="https://journey.travel/terms-policies/terms-of-use">terms</a></li>
+    <li><a href="https://www.krossbooking.com/">Kross Booking</a> (Italy): <a href="https://www.krossbooking.com/en/privacy">privacy</a></li>
+    <li><a href="https://www.mercuriosistemi.com/">Mercurio Sistemi</a> (Italy): <a href="https://www.mercuriosistemi.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.mews.com/">Mews</a> (Netherlands): <a href="https://www.mews.com/en/legal/privacy-policy">privacy</a>, <a href="https://www.mews.com/en/legal">terms</a></li>
+    <li><a href="https://www.mirai.com/">Mirai</a> (Spain): <a href="https://www.mirai.com/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.misterbooking.net/">Misterbooking</a> (France): <a href="https://www.misterbooking.net/en/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.mycomp.it/">MyGuestCare</a> (Italy): <a href="https://www.iubenda.com/privacy-policy/57645335">privacy</a></li>
+    <li><a href="https://www.netaffinity.com/">Net Affinity</a> (Ireland): <a href="https://www.netaffinity.com/privacy/">privacy</a></li>
+    <li><a href="https://obehotel.com/">Obehotel</a> (Spain): <a href="https://obehotel.com/politica-de-privacidad/">privacy</a></li>
+    <li><a href="https://www.octorate.com/">Octorate</a> (Italy): <a href="https://www.octorate.com/privacy-policy/">privacy</a>, <a href="https://www.octorate.com/terms-and-conditions/">terms</a></li>
+    <li><a href="https://omnibees.com/">Omnibees</a> (Brazil): <a href="https://omnibees.com/politica-de-privacidade/">privacy</a></li>
+    <li><a href="https://www.passepartout.net/">Passepartout</a> (San Marino): <a href="https://privacy.passepartout.net/informativasitiweb">privacy</a>, <a href="https://www.passepartout.net/utility/note-legali">terms</a></li>
+    <li><a href="https://www.cendyn.com/">Pegasus</a> (United States): <a href="https://www.cendyn.com/privacy-policy">privacy</a></li>
+    <li><a href="https://www.profitroom.com/">Profitroom</a> (Poland): <a href="https://profitroom.com/privacy-policy">privacy</a></li>
+    <li><a href="https://www.reservit.com/">Reservit</a> (France): <a href="https://www.reservit.com/politique-de-confidentialite/">privacy</a></li>
+    <li><a href="https://resnexus.com/">ResNexus</a> (United States): <a href="https://resnexus.com/PrivacyPolicy.html">privacy</a>, <a href="https://resnexus.com/TermsofUse.html">terms</a></li>
+    <li><a href="https://www.revplus.com/">RevPlus (WebHotelier)</a> (Greece): <a href="https://www.revplus.com/privacy">privacy</a>, <a href="https://www.revplus.com/terms">terms</a></li>
+    <li><a href="https://www.roiback.com/">Roiback</a> (Spain): <a href="https://www.roiback.com/legal/politica-de-privacidad">privacy</a>, <a href="https://www.roiback.com/legal/aviso-legal">terms</a></li>
+    <li><a href="https://www.roomcloud.net/">RoomCloud</a> (Italy): <a href="https://www.roomcloud.net/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.sabre.com/products/hospitality/">Sabre SynXis</a> (United States): <a href="https://www.sabre.com/about/privacy">privacy</a></li>
+    <li><a href="https://www.scidoo.com/">Scidoo</a> (Italy): <a href="https://scidoo.com/preventivov2/privacy_policy.php?cod=27">privacy</a></li>
+    <li><a href="https://www.ctoutvert.com/">Secure Holiday</a> (France): <a href="https://www.ctoutvert.com/en/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.seekda.com/">Seekda</a> (Austria): <a href="https://www.seekda.com/en/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.simplebooking.travel/">Simple Booking</a> (Italy): <a href="https://www.simplebooking.travel/privacy-policy">privacy</a></li>
+    <li><a href="https://sirvoy.com/">Sirvoy</a> (Sweden): <a href="https://sirvoy.com/privacy-policy">privacy</a></li>
+    <li><a href="https://www.siteminder.com/">SiteMinder</a> (Australia): <a href="https://www.siteminder.com/legal/privacy/">privacy</a>, <a href="https://www.siteminder.com/legal/website-terms/">terms</a></li>
+    <li><a href="https://www.slope.it/">Slope</a> (Italy): <a href="https://www.slope.it/privacy/">privacy</a></li>
+    <li><a href="https://www.smartness.com/">Smartness</a> (Italy): <a href="https://www.iubenda.com/privacy-policy/50108679">privacy</a></li>
+    <li><a href="https://www.sigesgroup.it/booking-engine/">SysHotel On Line</a> (Italy): <a href="https://www.iubenda.com/privacy-policy/45360210">privacy</a></li>
+    <li><a href="https://techotel.dk/">TecHotel (Picasso Online)</a> (Denmark): <a href="https://techotel.dk/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.thinkreservations.com/">ThinkReservations</a> (United States): <a href="https://www.thinkreservations.com/privacy">privacy</a>, <a href="https://www.thinkreservations.com/terms">terms</a></li>
+    <li><a href="https://www.verticalbooking.com/en/home/">Vertical Booking</a> (Italy): <a href="https://www.verticalbooking.com/en/privacy-policy/">privacy</a></li>
+    <li><a href="https://www.theaccessgroup.com/en-gb/our-brands/shr/">Windsurfer CRS</a> (United States): <a href="https://www.theaccessgroup.com/en-gb/privacy-notice/">privacy</a></li>
+    <li><a href="https://www.witbooking.com/">Witbooking</a> (Spain): <a href="https://www.witbooking.com/policy">privacy</a></li>
+    <li><a href="https://wubook.net/">WuBook</a> (Italy): <a href="https://wubook.net/page/privacy-policy-17.html">privacy</a>, <a href="https://wubook.net/page/Termini-Condizioni-14.html">terms</a></li>
 </ul>
 
 <strong>New booking engine providers are welcome!</strong>
@@ -139,68 +148,29 @@ The plugin shows a booking form that takes the visitor to the online booking eng
 
 Nothing is sent while the page loads, and the plugin does not collect or store any data. When the visitor submits the form, the browser opens the provider's booking engine and sends it the search entered in the form: arrival and departure dates, number of adults and children, children ages and pets when those fields are enabled, the promo code when entered, the language and currency of the page, and the hotel identifiers set in the plugin settings. From that point on, the terms and the privacy policy of the provider apply.
 
-The providers and their policies:
-
-* 5Stelle (Zucchetti): [privacy](https://www.zucchetti.it/it/cms/service/privacy.html)
-* Amadeus iHotelier (TravelClick): [privacy](https://www.amadeus-hospitality.com/privacy-policy), [terms](https://www.amadeus-hospitality.com/legal/)
-* Aro Suite (Aró Digital Strategy): [privacy](https://www.arodigitalstrategy.com/privacy-policy)
-* Avvio (Allora, The Access Group): [privacy](https://www.theaccessgroup.com/en-gb/privacy-notice/)
-* Beddy (Zucchetti): [privacy](https://www.zucchetti.it/website/cms/privacy.html)
-* Bedzzle (Zucchetti): [privacy](https://www.zucchetti.it/website/cms/privacy.html)
-* BeGenius: no privacy policy published, [website](https://www.begenius.it/)
-* Blastness: [privacy](https://www.blastness.com/it/privacy)
-* Bookassist: [privacy](https://bookassist.com/privacy-policy)
-* Booking Designer (I/O NET): [privacy](https://www.bookingdesigner.com/privacy-policy/)
-* Booking Expert: [privacy](https://bookingexpert.com/privacy)
-* Bookvisit (VISIT): [privacy](https://bookvisit.com/privacy-policy/)
-* BookYourStay (SPECTRA Systems): [privacy](https://www.spectra-systems.com/en/contact/privacy/)
-* Cloudbeds: [privacy](https://www.cloudbeds.com/privacy-policy/), [terms](https://www.cloudbeds.com/terms/)
-* Data Sistemi: [privacy](https://www.datasistemi.eu/privacy-policy.html)
-* D-EDGE: [privacy](https://www.d-edge.com/privacy-policy/)
-* DIRS21: [privacy](https://www.dirs21.de/disclaimer/)
-* Ericsoft (Zucchetti): [privacy](https://cms-cdn.ericsoft.com/cms/site/resources/6183/56339/6ac93f723e3ba6560cc846db875ff73e/Informativa%20Privacy%20ENG.pdf)
-* ErmesHotels: [privacy](https://ermeshotels.com/informativa-sulla-privacy/)
-* eviivo: [privacy](https://eviivo.com/privacy-policy/)
-* freetobook: [privacy](https://en.freetobook.com/guest-privacy-policy/)
-* Guestline (The Access Group): [privacy](https://www.theaccessgroup.com/en-gb/privacy-notice/)
-* HotelNetSolutions (OnePageBooking): [privacy](https://hotelnetsolutions.de/en/privacy-policy/)
-* Iperbooking: [privacy](https://www.iperbooking.com/privacy.cfm)
-* Journey: [privacy](https://journey.travel/terms-policies/privacy-policy), [terms](https://journey.travel/terms-policies/terms-of-use)
-* Kross Booking (Solutions Plus): [privacy](https://www.krossbooking.com/en/privacy)
-* Mews: [privacy](https://www.mews.com/en/legal/privacy-policy), [terms](https://www.mews.com/en/legal)
-* Mirai: [privacy](https://www.mirai.com/privacy-policy/)
-* Misterbooking: [privacy](https://www.misterbooking.net/en/privacy-policy/)
-* MyGuestCare (MyComp): [privacy](https://www.iubenda.com/privacy-policy/57645335)
-* Net Affinity: [privacy](https://www.netaffinity.com/privacy/)
-* Octorate: [privacy](https://www.octorate.com/privacy-policy/), [terms](https://www.octorate.com/terms-and-conditions/)
-* Omnibees: [privacy](https://omnibees.com/politica-de-privacidade/)
-* Passepartout: [privacy](https://privacy.passepartout.net/informativasitiweb), [terms](https://www.passepartout.net/utility/note-legali)
-* Pegasus (Cendyn): [privacy](https://www.cendyn.com/privacy-policy)
-* Profitroom: [privacy](https://profitroom.com/privacy-policy)
-* Reservit: [privacy](https://www.reservit.com/politique-de-confidentialite/)
-* ResNexus: [privacy](https://resnexus.com/PrivacyPolicy.html), [terms](https://resnexus.com/TermsofUse.html)
-* RevPlus (WebHotelier): [privacy](https://www.revplus.com/privacy), [terms](https://www.revplus.com/terms)
-* Roiback: [privacy](https://www.roiback.com/legal/politica-de-privacidad), [terms](https://www.roiback.com/legal/aviso-legal)
-* Sabre SynXis: [privacy](https://www.sabre.com/about/privacy)
-* Scidoo: [privacy](https://scidoo.com/preventivov2/privacy_policy.php?cod=27)
-* Secure Holiday (Ctoutvert): [privacy](https://www.ctoutvert.com/en/privacy-policy/)
-* Seekda: [privacy](https://www.seekda.com/en/privacy-policy/)
-* Simple Booking: [privacy](https://www.simplebooking.travel/privacy-policy)
-* Sirvoy: [privacy](https://sirvoy.com/privacy-policy)
-* SiteMinder: [privacy](https://www.siteminder.com/legal/privacy/), [terms](https://www.siteminder.com/legal/website-terms/)
-* Slope: [privacy](https://www.slope.it/privacy/)
-* Smartness: [privacy](https://www.iubenda.com/privacy-policy/50108679)
-* TecHotel (Picasso Online): [privacy](https://techotel.dk/privacy-policy/)
-* ThinkReservations: [privacy](https://www.thinkreservations.com/privacy), [terms](https://www.thinkreservations.com/terms)
-* Vertical Booking: [privacy](https://www.verticalbooking.com/en/privacy-policy/)
-* Windsurfer CRS (SHR, The Access Group): [privacy](https://www.theaccessgroup.com/en-gb/privacy-notice/)
-* Witbooking: [privacy](https://www.witbooking.com/policy)
-* WuBook: [privacy](https://wubook.net/page/privacy-policy-17.html), [terms](https://wubook.net/page/Termini-Condizioni-14.html)
-
-== Wordfence vendor verification key ==
-gsphudo7by90lzwdlihyerqxbzj6jiln
+The providers, with the links to their privacy policies and terms, are listed above under Supported hotel booking engine providers.
 
 == Changelog ==
+
+= 2.10.0 =
+* Added: Hotel Spider provider (Switzerland): adults, children with their ages and promo code; the search opens on the rooms.
+* Added: Hotellinx provider (Vitec Hotellinx, Finland): adults, children with their ages and booking code, on the booking engine address of the hotel; the hotel code is optional.
+* Added: GuestCentric provider (Portugal): nights, adults, children with their ages and promo code.
+* Added: Obehotel provider (Spain), on both platforms: booking.obehotel.com, with the hotel code, and Obehotel cloud, with the booking engine address of the hotel. Adults, children with their ages and promo code.
+* Added: RoomCloud provider (Italy): adults, children with their ages and promo code.
+* Added: HotelinCloud provider (Italy): adults and children; the ages are asked on the booking engine.
+* Added: Mercurio Sistemi provider (Italy): adults and children with their ages, with the date format of each language of the booking engine.
+* Added: SysHotel On Line provider (Gruppo Siges, Italy): nights, adults, children with their ages and promo code. The children are placed in the age bands of the hotel.
+* Added: Booking Evolution provider (Italy): dates and promo code; the guests are chosen room by room on the booking engine.
+* Added: for every new provider the booking engine address can be pasted as it is, the plugin keeps the codes it needs.
+* Fixed: classic style, the check-in and check-out fields are wide enough for the whole date: before, a date such as "December 09, 2026" was cut off.
+* Fixed: modern style, on narrow screens and with larger text spacing the dates and the guests go on two lines instead of being cut off (WCAG 1.4.12).
+* Fixed: the "Astro Plugins" entry of the WordPress command palette opens the settings of the plugin instead of an empty page.
+* Changed: classic style, the check-in and check-out fields describe the keyboard keys of the calendar to screen readers, and the dates chosen are read out.
+* Changed: the scripts of the plugin no longer use the jQuery methods deprecated by jQuery Migrate (.submit(), .change(), .click(), .focus(), $.trim()), ready for jQuery 4.
+* Changed: the stylesheet of the calendar theme has a handle of the plugin (astro-booking-engine-jquery-ui-theme) instead of the generic jquery-ui-datepicker-css, the booking form widget no longer passes through do_shortcode(), and the flatpickr licence is shipped with the library.
+* Changed: 64 booking engine providers supported.
+* Compatibility: tested with WordPress 7.2.
 
 = 2.9.1 =
 * Added: Vertical Booking, the Booking engine version setting, to choose between the two booking engines of Vertical Booking: Advanced (reservations/index.html, the default, as in the previous versions) and Premium (premium/index.html). With Premium the search opens on the rooms of the Premium booking engine, with its own style, and also sends the guests of the room (adulti1 and bambini1), as the Vertical Booking guide asks.
@@ -383,6 +353,9 @@ gsphudo7by90lzwdlihyerqxbzj6jiln
 * Initial version.
 
 == Upgrade Notice ==
+
+= 2.10.0 =
+Nine new providers, 64 in all, accessibility fixes for the date fields, tested with WordPress 7.2. Updating from a version before 2.8.0? This release also brings the 2.8.0 security fixes.
 
 = 2.9.1 =
 Vertical Booking: new setting to use the Premium booking engine (premium/index.html) besides the Advanced one, and American English and Brazilian Portuguese for the sites in those languages.

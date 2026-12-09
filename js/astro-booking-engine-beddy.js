@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Beddy
      */
-    $(".astro_be_form_beddy").submit(function(){
+    $(".astro_be_form_beddy").on( 'submit', function(){
 
         var form = $(this);
 
@@ -28,7 +28,7 @@ jQuery( document ).ready(function( $ ) {
         }
 
         var coupon = form.find('.astro_be_input-coupon');
-        coupon = coupon.length ? $.trim(coupon.val()) : '';
+        coupon = coupon.length ? String(coupon.val() || '').trim() : '';
 
         var search = {
             date_from: date_from,

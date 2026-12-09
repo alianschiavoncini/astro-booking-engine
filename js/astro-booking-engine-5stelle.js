@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * 5Stelle
      */
-    $(".astro_be_form_5stelle").submit(function(){
+    $(".astro_be_form_5stelle").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         $(this).find('#astro_be_form_5stelle_fromDate').val(checkin_date);

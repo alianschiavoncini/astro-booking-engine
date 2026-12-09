@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Vertical Booking
      */
-    $(".astro_be_form_verticalbooking").submit(function(){
+    $(".astro_be_form_verticalbooking").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         //alert(checkin_date);

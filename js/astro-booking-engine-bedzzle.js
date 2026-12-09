@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Bedzzle
      */
-    $(".astro_be_form_bedzzle").submit(function(){
+    $(".astro_be_form_bedzzle").on( 'submit', function(){
 
         var form = $(this);
 
@@ -34,7 +34,7 @@ jQuery( document ).ready(function( $ ) {
         var search = 'cid=' + encodeURIComponent(cid) + '&cod=' + encodeURIComponent(cod) + '&gpa=' + encodeURIComponent(guests.join(','));
 
         var coupon = form.find('.astro_be_input-coupon');
-        coupon = coupon.length ? $.trim(coupon.val()) : '';
+        coupon = coupon.length ? String(coupon.val() || '').trim() : '';
         if (coupon !== '') {
             search += '&cpn=' + encodeURIComponent(coupon);
         }

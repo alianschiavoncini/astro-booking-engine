@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * D-EDGE
      */
-    $(".astro_be_form_dedge").submit(function(){
+    $(".astro_be_form_dedge").on( 'submit', function(){
 
         var form = $(this);
 
@@ -30,7 +30,7 @@ jQuery( document ).ready(function( $ ) {
         //booking engine opens in a new tab
         var promo = form.find('.astro_be_input-coupon');
         var empty = childages.add(promo).filter(function(){
-            return $.trim($(this).val()) === '';
+            return String($(this).val() || '').trim() === '';
         });
         if (empty.length) {
             empty.prop('disabled', true);

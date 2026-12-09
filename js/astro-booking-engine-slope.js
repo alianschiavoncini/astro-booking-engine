@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Slope
      */
-    $(".astro_be_form_slope").submit(function(){
+    $(".astro_be_form_slope").on( 'submit', function(){
 
         var form = $(this);
 

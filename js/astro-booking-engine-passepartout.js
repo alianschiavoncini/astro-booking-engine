@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
     * Passepartout
     */
-   $(".astro_be_form_passepartout").submit(function(){
+   $(".astro_be_form_passepartout").on( 'submit', function(){
 
     var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
     var checkin_date_arr = checkin_date.split('-');

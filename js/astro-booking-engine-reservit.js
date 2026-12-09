@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Reservit
      */
-    $(".astro_be_form_reservit").submit(function(){
+    $(".astro_be_form_reservit").on( 'submit', function(){
 
         var form = $(this);
 
@@ -27,7 +27,7 @@ jQuery( document ).ready(function( $ ) {
         //an empty discount code is not sent; the field is enabled again once the form is
         //submitted, so it can still be filled when the booking engine opens in a new tab
         var code = form.find('.astro_be_input-coupon');
-        if (code.length && $.trim(code.val()) === '') {
+        if (code.length && String(code.val() || '').trim() === '') {
             code.prop('disabled', true);
             setTimeout(function() {
                 code.prop('disabled', false);

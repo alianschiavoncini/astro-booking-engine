@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Net Affinity
      */
-    $(".astro_be_form_netaffinity").submit(function(event){
+    $(".astro_be_form_netaffinity").on( 'submit', function(event){
 
         var form = $(this);
 

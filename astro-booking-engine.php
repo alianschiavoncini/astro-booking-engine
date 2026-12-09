@@ -3,7 +3,7 @@
  * Plugin Name:       Astro Booking Engine
  * Plugin URI:        https://wordpress.org/plugins/astro-booking-engine
  * Description:       Hotel booking form via Gutenberg block or shortcode, independent from the provider: switch booking engine anytime, your form stays the same.
- * Version:           2.9.1
+ * Version:           2.10.0
  * Requires at least: 6.0.1
  * Requires PHP:      7.4
  * Author:            Alian Schiavoncini
@@ -37,9 +37,9 @@ if ( is_admin() ) {
 /**
  * Plugin constants.
  */
-define('ASTRO_BE_VERSION', '2.9.1');
+define('ASTRO_BE_VERSION', '2.10.0');
 define('ASTRO_BE_PREFIX', 'astro_be_');
-define('ASTRO_BE_TEXTDOMAIN', astro_be_plugin_data('TextDomain'));
+define('ASTRO_BE_TEXTDOMAIN', 'astro-booking-engine');
 
 /**
  * Loading Text Domain.
@@ -84,7 +84,7 @@ function astro_be_enqueue_files() {
 		$jquery_ui_theme = astro_be_get_sanitized_option(ASTRO_BE_PREFIX.'calendar');
 		if (!$jquery_ui_theme) { $jquery_ui_theme = 'base'; }
 		$jquery_ui_theme_url = plugin_dir_url( __FILE__ ) . 'vendors/jquery-ui-themes/themes/'.$jquery_ui_theme.'/jquery-ui.min.css';
-		astro_be_asset( 'style', 'jquery-ui-datepicker-css', $jquery_ui_theme_url, array(), ASTRO_BE_VERSION );
+		astro_be_asset( 'style', 'astro-booking-engine-jquery-ui-theme', $jquery_ui_theme_url, array(), ASTRO_BE_VERSION );
 	}
 
 	// Enqueue main files
@@ -92,6 +92,16 @@ function astro_be_enqueue_files() {
 
 	$main_deps = $compact ? array( 'jquery' ) : array( 'jquery', 'jquery-ui-datepicker' );
 	astro_be_asset( 'script', 'astro-booking-engine', plugin_dir_url( __FILE__ ) . 'js/astro-booking-engine.js', $main_deps, $plugin_version );
+
+	// Stile classico: istruzioni da tastiera del calendario di jQuery UI e annuncio delle date scelte,
+	// per chi usa lo screen reader (il calendario non ha ruoli ARIA propri).
+	if (!$compact) {
+		wp_localize_script( 'astro-booking-engine', 'astro_be_i18n', array(
+			'calendar_help' => __( 'Calendar: press Control and the arrow keys (Command and the arrow keys on a Mac) to move between the days, Page Up and Page Down to change month, Enter to choose the day, Escape to close.', 'astro-booking-engine' ),
+			'checkin'       => __( 'Check-in', 'astro-booking-engine' ),
+			'checkout'      => __( 'Check-out', 'astro-booking-engine' ),
+		) );
+	}
 
 	if ($compact) {
 		astro_be_asset( 'style', 'astro-booking-engine-flatpickr', plugin_dir_url( __FILE__ ) . 'vendors/flatpickr/flatpickr.min.css', array(), $plugin_version );

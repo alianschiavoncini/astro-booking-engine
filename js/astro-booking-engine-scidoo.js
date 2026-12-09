@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Scidoo
      */
-    $(".astro_be_form_scidoo").submit(function(){
+    $(".astro_be_form_scidoo").on( 'submit', function(){
 
         var form = $(this);
 

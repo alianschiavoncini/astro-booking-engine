@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Astro Booking Engine 2.9.1\n"
+"Project-Id-Version: Astro Booking Engine 2.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
 "POT-Creation-Date: 2026-11-24T20:53:49+00:00\n"
-"PO-Revision-Date: 2026-09-24 18:00+0200\n"
+"PO-Revision-Date: 2026-12-09 18:00+0100\n"
 "Last-Translator: Alian Schiavoncini\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -3061,3 +3061,52 @@ msgstr "reserva"
 msgctxt "block keyword"
 msgid "booking engine"
 msgstr "motor de reservas"
+
+#, php-format
+msgid "%s receives the children with their ages: it must be enabled when Children is enabled."
+msgstr "%s recibe los niños con sus edades: debe estar activo cuando Niños esté activo."
+
+msgid "Calendar: press Control and the arrow keys (Command and the arrow keys on a Mac) to move between the days, Page Up and Page Down to change month, Enter to choose the day, Escape to close."
+msgstr "Calendario: pulsa Control y las teclas de flecha (Comando y las teclas de flecha en Mac) para moverte entre los días, Re Pág y Av Pág para cambiar de mes, Intro para elegir el día y Esc para cerrar."
+
+msgid "Finland"
+msgstr "Finlandia"
+
+msgid "Portugal"
+msgstr "Portugal"
+
+msgid "Switzerland"
+msgstr "Suiza"
+
+msgid "HotelinCloud receives the number of children only: their ages are asked on the booking engine."
+msgstr "HotelinCloud recibe solo el número de niños: sus edades se piden en el motor de reservas."
+
+msgid "The number of your hotel in the booking engine, usually 1: the hotelCode of the links made by the link generator of your booking engine. Leave it empty to open the list of the hotels of your group."
+msgstr "El número de tu hotel en el motor de reservas, normalmente 1: el hotelCode de los enlaces creados por el generador de enlaces de tu motor de reservas. Déjalo vacío para abrir la lista de los hoteles de tu grupo."
+
+msgid "The address of your Booking Evolution booking engine, as it is: https://secure.bookingevolution.com/be3/yourhotel. The code of the hotel alone works as well."
+msgstr "La dirección de tu motor de reservas Booking Evolution, tal cual: https://secure.bookingevolution.com/be3/yourhotel. También vale solo el código del hotel."
+
+msgid "The address of your GuestCentric booking engine, as it is: https://hypercommerce.guestcentric.net/?gc=... or https://book.your-hotel.com/?gc=... The key of the hotel alone works as well."
+msgstr "La dirección de tu motor de reservas GuestCentric, tal cual: https://hypercommerce.guestcentric.net/?gc=... o https://book.your-hotel.com/?gc=... También vale solo la clave del hotel."
+
+msgid "The address of your Hotel Spider booking engine, as it is: https://reservations.hotel-spider.com/0123456789abcdef. The id of the hotel alone works as well."
+msgstr "La dirección de tu motor de reservas Hotel Spider, tal cual: https://reservations.hotel-spider.com/0123456789abcdef. También vale solo el id del hotel."
+
+msgid "The address of your HotelinCloud booking engine, as it is: https://booking.hotelincloud.com/show/12345. The number of the property alone works as well."
+msgstr "La dirección de tu motor de reservas HotelinCloud, tal cual: https://booking.hotelincloud.com/show/12345. También vale solo el número del alojamiento."
+
+msgid "The address of your Hotellinx booking engine, as it is: https://book.your-hotel.fi"
+msgstr "La dirección de tu motor de reservas Hotellinx, tal cual: https://book.your-hotel.fi"
+
+msgid "The address of your Mercurio Sistemi booking engine, as it is: https://booking.mercuriosistemi.com/hotel/1234/it. The number of the hotel alone works as well."
+msgstr "La dirección de tu motor de reservas Mercurio Sistemi, tal cual: https://booking.mercuriosistemi.com/hotel/1234/it. También vale solo el número del hotel."
+
+msgid "The address of your Obehotel booking engine, as it is: https://booking.obehotel.com/step1.php?hotel=ABCD1234 or, with Obehotel cloud, https://booking.your-hotel.com/en/booking/property?id=100039"
+msgstr "La dirección de tu motor de reservas Obehotel, tal cual: https://booking.obehotel.com/step1.php?hotel=ABCD1234 o, con Obehotel cloud, https://booking.your-hotel.com/en/booking/property?id=100039"
+
+msgid "The address of your RoomCloud booking engine, as it is: https://booking.roomcloud.net/be/se2/hotel.jsp?hotel=1234. The number of the hotel alone works as well."
+msgstr "La dirección de tu motor de reservas RoomCloud, tal cual: https://booking.roomcloud.net/be/se2/hotel.jsp?hotel=1234. También vale solo el número del hotel."
+
+msgid "The address of your SysHotel booking engine, as it is: https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"
+msgstr "La dirección de tu motor de reservas SysHotel, tal cual: https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"

@@ -183,6 +183,28 @@ jQuery( document ).ready(function( $ ) {
     $(astro_be_checkout).datepicker("setDate", "today" + 1);
 
     /**
+     * Screen readers: the jQuery UI calendar has no ARIA roles. The date fields get the keyboard
+     * instructions of the calendar, and the dates chosen are read out when the calendar closes.
+     */
+    if (window.astro_be_i18n) {
+        $('.astro_be_form').each(function(i) {
+            var form = $(this);
+            var dates = form.find(astro_be_checkin + ', ' + astro_be_checkout);
+            if (!dates.length) { return; }
+            var help = $('<span class="astro_be_screen_reader_text"></span>').attr('id', 'astro_be_calendar_help_' + i).text(astro_be_i18n.calendar_help);
+            var status = $('<span class="astro_be_screen_reader_text astro_be_calendar_status" aria-live="polite"></span>');
+            form.append(help, status);
+            dates.attr('aria-describedby', help.attr('id'));
+            dates.on('change', function() {
+                //after onClose, which moves the check-out when the check-in changes
+                setTimeout(function() {
+                    status.text(astro_be_i18n.checkin + ': ' + form.find(astro_be_checkin).val() + '. ' + astro_be_i18n.checkout + ': ' + form.find(astro_be_checkout).val() + '.');
+                }, 50);
+            });
+        });
+    }
+
+    /**
      * Show/hide child age select dropdown based on children select option value.
      *
      * Ogni form fa storia a se': un sito puo' avere il form nel contenuto e un altro nella

@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Simple Booking
      */
-    $(".astro_be_form_simplebooking").submit(function(){
+    $(".astro_be_form_simplebooking").on( 'submit', function(){
 
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();
         $(this).find('#astro_be_form_simplebooking_in').val(checkin_date);

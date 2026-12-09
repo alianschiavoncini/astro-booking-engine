@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * ThinkReservations
      */
-    $(".astro_be_form_thinkreservations").submit(function(){
+    $(".astro_be_form_thinkreservations").on( 'submit', function(){
 
         var form = $(this);
 
@@ -17,7 +17,7 @@ jQuery( document ).ready(function( $ ) {
         //booking engine opens in a new tab
         var code = form.find('.astro_be_input-coupon');
         var group = form.find('#astro_be_form_thinkreservations_customer_group');
-        if (!code.length || $.trim(code.val()) === '') {
+        if (!code.length || String(code.val() || '').trim() === '') {
             var empty = code.add(group);
             empty.prop('disabled', true);
             setTimeout(function() {

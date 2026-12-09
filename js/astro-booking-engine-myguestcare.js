@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * MyGuestCare
      */
-    $(".astro_be_form_myguestcare").submit(function(){
+    $(".astro_be_form_myguestcare").on( 'submit', function(){
 
         //MyGuestCare expects the dates in dd/mm/yyyy format
         var checkin_date = $(this).find('.astro_be_input-checkin-js').val();

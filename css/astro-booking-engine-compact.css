@@ -118,9 +118,8 @@
     color: var(--abe-fg);
     font-size: var(--abe-value-size);
     line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    /* the value goes on two lines rather than being cut off, with larger text spacing too (WCAG 1.4.12) */
+    overflow-wrap: anywhere;
 }
 
 .astro_be_compact_arrow { color: var(--abe-muted); flex: 0 0 auto; }

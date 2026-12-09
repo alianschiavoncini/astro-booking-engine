@@ -3,7 +3,7 @@ jQuery( document ).ready(function( $ ) {
     /**
      * Mirai
      */
-    $(".astro_be_form_mirai").submit(function(){
+    $(".astro_be_form_mirai").on( 'submit', function(){
 
         var form = $(this);
 
@@ -43,7 +43,7 @@ jQuery( document ).ready(function( $ ) {
         //an empty promotional code is not sent; the field is enabled again once the form is
         //submitted, so it can still be filled when the booking engine opens in a new tab
         var promo = form.find('input[name="clientCode"]');
-        if (promo.length && $.trim(promo.val()) === '') {
+        if (promo.length && String(promo.val() || '').trim() === '') {
             promo.prop('disabled', true);
             setTimeout(function() {
                 promo.prop('disabled', false);
