@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Astro Booking Engine 2.10.0\n"
+"Project-Id-Version: Astro Booking Engine 2.10.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
 "POT-Creation-Date: 2026-11-24T20:53:49+00:00\n"
-"PO-Revision-Date: 2026-12-09 18:00+0100\n"
+"PO-Revision-Date: 2026-12-11 18:00+0100\n"
 "Last-Translator: admin\n"
 "Language-Team: Italian\n"
 "Language: it-IT\n"
@@ -3109,3 +3109,35 @@ msgstr "L'indirizzo del tuo booking engine RoomCloud, così com'è: https://book
 
 msgid "The address of your SysHotel booking engine, as it is: https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"
 msgstr "L'indirizzo del tuo booking engine SysHotel, così com'è: https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"
+
+#: includes/tabs/tab-settings-passepartout.php
+msgid "Open your Passepartout booking engine and copy its address, as it is: https://booking.passepartout.cloud/booking?oidPortale=1234. The number alone works as well. With this address the booking engine receives the dates, the adults, the children with their ages, the language and the promotional code."
+msgstr "Apri il tuo booking engine Passepartout e copia il suo indirizzo, così com'è: https://booking.passepartout.cloud/booking?oidPortale=1234. Va bene anche il solo numero. Con questo indirizzo il booking engine riceve le date, gli adulti, i bambini con le loro età, la lingua e il codice promozionale."
+
+#: includes/tabs/tab-settings-passepartout.php
+msgid "Previous booking engine (webhotels.passepartout.cloud): Albergo and OidPortaleXAlbergo are used only when the booking engine address above is empty. Fill in the address above only if your booking engine opens on booking.passepartout.cloud."
+msgstr "Booking engine precedente (webhotels.passepartout.cloud): Albergo e OidPortaleXAlbergo si usano solo quando l'indirizzo del booking engine qui sopra è vuoto. Compila l'indirizzo qui sopra solo se il tuo booking engine si apre su booking.passepartout.cloud."
+
+#: astro-booking-engine.php
+msgid "teen"
+msgstr "ragazzo"
+
+#: astro-booking-engine.php
+msgid "teens"
+msgstr "ragazzi"
+
+#: astro-booking-engine.php
+msgid "infant"
+msgstr "neonato"
+
+#: astro-booking-engine.php
+msgid "infants"
+msgstr "neonati"
+
+#: astro-booking-engine.php
+msgid "baby"
+msgstr "neonato"
+
+#: astro-booking-engine.php
+msgid "babies"
+msgstr "neonati"

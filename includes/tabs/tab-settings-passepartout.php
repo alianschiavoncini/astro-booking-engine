@@ -20,8 +20,25 @@ $provider = 'passepartout';
         <table class="form-table">
 			<?php
 			$field = array(
+				'label' => esc_html__( 'Booking engine address', 'astro-booking-engine' ),
+				'description' => __( 'Open your Passepartout booking engine and copy its address, as it is: https://booking.passepartout.cloud/booking?oidPortale=1234. The number alone works as well. With this address the booking engine receives the dates, the adults, the children with their ages, the language and the promotional code.', 'astro-booking-engine' ),
+				'name' => ASTRO_BE_PREFIX.$provider.'_oidPortale',
+				'value' => get_option(ASTRO_BE_PREFIX.$provider.'_oidPortale'),
+				'placeholder' => false,
+			);
+			?>
+            <tr>
+                <th scope="row"><label for="<?php echo esc_attr($field['name']); ?>"><?php echo esc_html($field['label']); ?></label></th>
+                <td>
+                    <input type="text" id="<?php echo esc_attr($field['name']); ?>" name="<?php echo esc_attr($field['name']); ?>" class="regular-text" value="<?php echo esc_attr($field['value']); ?>" placeholder="<?php echo esc_attr($field['placeholder']); ?>" />
+                    <?php if ($field['description']) { ?><p class="description"><?php echo esc_html($field['description']); ?></p><?php }?>
+                </td>
+            </tr>
+
+			<?php
+			$field = array(
 				'label' => esc_html__( 'Albergo', 'astro-booking-engine' ),
-				'description' => false,
+				'description' => __( 'Previous booking engine (webhotels.passepartout.cloud): Albergo and OidPortaleXAlbergo are used only when the booking engine address above is empty. Fill in the address above only if your booking engine opens on booking.passepartout.cloud.', 'astro-booking-engine' ),
 				'name' => ASTRO_BE_PREFIX.$provider.'_Albergo',
 				'value' => get_option(ASTRO_BE_PREFIX.$provider.'_Albergo'),
 				'placeholder' => false,

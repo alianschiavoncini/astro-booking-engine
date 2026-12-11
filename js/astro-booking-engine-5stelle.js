@@ -20,23 +20,19 @@ jQuery( document ).ready(function( $ ) {
             occupancy.push('A');
         }
 
-        //collect occupancy for children
-        var children = $('.astro_be_select-children').length;
-        if (children) {
-            if( $(".astro_be_select-children option:selected").val() > 0 ) {
-                if ($('.astro_be_select-children_age').length) {
-                    $(".astro_be_select-children_age option:selected").each(function(i){
-                        var childage = $(this).val();
-                        if (childage > 0) {
-                            occupancy.push(childage);
-                        }
-                    });
-                }else{
-                    //alert($(".astro_be_select-children option:selected").val());
-                    for (i = 0; i < $(".astro_be_select-children option:selected").val(); i++) {
-                        occupancy.push(0);
-                    }
-                }
+        //collect occupancy for children: the age of every child, 0 included. Only the age menus of the
+        //children chosen are read, as the page holds one for every possible child; the menus are the
+        //ones of this form, as the page may hold more than one form
+        var children = parseInt($(this).find('.astro_be_select-children').val(), 10) || 0;
+        var ages = $(this).find('.astro_be_select-children_age');
+        if (ages.length) {
+            ages.slice(0, children).each(function(){
+                occupancy.push($(this).val());
+            });
+        } else {
+            //the ages are not asked: every child travels as 0 years old
+            for (let i = 0; i < children; i++) {
+                occupancy.push(0);
             }
         }
 

@@ -1726,6 +1726,17 @@ jQuery( document ).ready(function( $ ) {
         }
 
         //passepartout
+        if($('.box.passepartout').css('display') == 'block') {
+
+            //optional: without it the two codes of the previous booking engine are used
+            var astro_be_passepartout_oidPortale = String($('#astro_be_passepartout_oidPortale').val() || '').trim();
+            if (astro_be_passepartout_oidPortale != '' && !(/[?&]oidPortale=\d{1,10}(?!\d)/i.test(astro_be_passepartout_oidPortale) || /^\d{1,10}$/.test(astro_be_passepartout_oidPortale))) {
+                $error_msg = 'Passepartout fields errors:\n' + '- Booking engine address: enter the whole address of your booking engine, such as https://booking.passepartout.cloud/booking?oidPortale=1234\n';
+                alert($error_msg);
+                return false;
+            }
+
+        }
         /*if($('.box.passepartout').css('display') == 'block') {
 
             var astro_be_passepartout_Albergo = $('#astro_be_passepartout_Albergo').val();

@@ -797,6 +797,7 @@ function astro_be_option_names($tab = false) {
 				ASTRO_BE_PREFIX . 'passepartout_submit_label' => ASTRO_BE_PREFIX . 'passepartout_submit_label', //optional
 
 				//passepartout custom fields
+				ASTRO_BE_PREFIX . 'passepartout_oidPortale' => ASTRO_BE_PREFIX . 'passepartout_oidPortale', //the code of the booking.passepartout.cloud booking engine; the two codes below are used without it
 				ASTRO_BE_PREFIX . 'passepartout_Albergo' => ASTRO_BE_PREFIX . 'passepartout_Albergo', //required
 				ASTRO_BE_PREFIX . 'passepartout_OidPortaleXAlbergo' => ASTRO_BE_PREFIX . 'passepartout_OidPortaleXAlbergo', //required
 				ASTRO_BE_PREFIX . 'passepartout_CodicePromozione' => ASTRO_BE_PREFIX . 'passepartout_CodicePromozione',
@@ -1470,6 +1471,9 @@ function astro_be_get_option_sanitize_callback( $option_name ) {
 	}
 	if ( 'hotelincloud_hotel' === $name ) {
 		return 'astro_be_sanitize_hotelincloud_hotel';
+	}
+	if ( 'passepartout_oidPortale' === $name ) {
+		return 'astro_be_sanitize_passepartout_portal';
 	}
 	if ( 'roomcloud_hotel' === $name ) {
 		return 'astro_be_sanitize_roomcloud_hotel';
@@ -2200,6 +2204,26 @@ function astro_be_sanitize_hotelincloud_hotel( $value ) {
 	$value = trim( (string) $value );
 
 	if ( preg_match( '#/show/(\d+)#', $value, $matches ) ) {
+		return $matches[1];
+	}
+
+	return preg_match( '/^\d{1,10}$/', $value ) ? $value : '';
+}
+
+/**
+ * Passepartout booking engine address: only the number of the portal is kept (18165 for
+ * https://booking.passepartout.cloud/booking?oidPortale=18165&lingua=it). The number alone is accepted as well.
+ * The addresses of the previous booking engine (webhotels.passepartout.cloud) are refused: the hotels that
+ * still use it have no portal on the new one.
+ */
+function astro_be_sanitize_passepartout_portal( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = trim( (string) $value );
+
+	if ( preg_match( '#[?&](?:amp;)?oidPortale=(\d{1,10})(?!\d)#i', $value, $matches ) ) {
 		return $matches[1];
 	}
 
@@ -3657,6 +3681,22 @@ function astro_return_hotelincloud_language() {
 	$lang = astro_return_post_language();
 
 	return in_array( $lang, array( 'it', 'en', 'de', 'es', 'fr', 'ru' ), true ) ? $lang : 'en';
+}
+
+/**
+ * Passepartout (booking.passepartout.cloud): return the language. The codes of Danish and Czech are dk and cz;
+ * the languages the booking engine does not have would open it in Italian, so they go to English.
+ */
+function astro_return_passepartout_language() {
+
+	$lang = astro_return_post_language();
+	$own  = array( 'da' => 'dk', 'cs' => 'cz' );
+
+	if ( isset( $own[ $lang ] ) ) {
+		return $own[ $lang ];
+	}
+
+	return in_array( $lang, array( 'it', 'en', 'fr', 'de', 'es', 'ru', 'nl', 'pt', 'pl', 'ro' ), true ) ? $lang : 'en';
 }
 
 /**

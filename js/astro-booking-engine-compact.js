@@ -32,8 +32,14 @@
             var adulti = form.find('.astro_be_select-adults');
             var bambini = form.find('.astro_be_select-children');
             var animali = form.find('.astro_be_select-pets');
+            // fasce d'eta' che solo alcuni provider distinguono dai bambini
+            var ragazzi = form.find('.astro_be_select-teens');
+            var infanti = form.find('.astro_be_select-infants');
+            var neonati = form.find('.astro_be_select-babies');
+            var contatori = [adulti, ragazzi, bambini, infanti, neonati, animali];
+            var trattamento = form.find('.astro_be_select-treatment');
             var eta = form.find('.astro_be_select-children_age');
-            var coupon = form.find('.astro_be_input-coupon');
+            var coupon = form.find('.astro_be_input-coupon, .astro_be_input-discount'); // alcuni template usano "discount"
             var submit = form.find('input[type="submit"]');
 
             // Piu' form nella stessa pagina (contenuto + widget in barra laterale) producono gli
@@ -90,7 +96,7 @@
             wrap.append(gruppoDate);
 
             var ospiti = null;
-            if (adulti.length || bambini.length || animali.length) {
+            if (contatori.some(function (s) { return s.length; })) {
                 wrap.append('<div class="astro_be_compact_sep"></div>');
                 ospiti = $(
                     '<div class="astro_be_compact_guests">' +
@@ -105,10 +111,21 @@
                 wrap.append(ospiti);
             }
 
+            if (trattamento.length) {
+                wrap.append('<div class="astro_be_compact_sep"></div>');
+                var box_trattamento = $('<div class="astro_be_compact_treatment"></div>');
+                var id_trattamento = 'astro_be_compact_treatment_' + Math.random().toString(36).slice(2, 8);
+                box_trattamento.append($('<label class="astro_be_compact_label"></label>').attr('for', id_trattamento)
+                    .text(form.find('.astro_be_label-treatment').first().text()));
+                trattamento.attr('id', id_trattamento);
+                box_trattamento.append(trattamento); // spostato, non duplicato: resta lo stesso elemento
+                wrap.append(box_trattamento);
+            }
+
             if (coupon.length) {
                 wrap.append('<div class="astro_be_compact_sep"></div>');
                 var box_coupon = $('<div class="astro_be_compact_coupon"></div>');
-                var etichetta = form.find('.astro_be_label-coupon').first().text() || t('coupon', 'Codice');
+                var etichetta = form.find('.astro_be_label-coupon, .astro_be_label-discount').first().text() || t('coupon', 'Codice');
                 var id = 'astro_be_compact_coupon_' + Math.random().toString(36).slice(2, 8);
                 box_coupon.append($('<label class="astro_be_compact_label"></label>').attr('for', id).text(etichetta));
                 coupon.attr('id', id).attr('placeholder', t('coupon_placeholder', '—'));
@@ -258,8 +275,15 @@
                 var boxEta = $('<div class="astro_be_compact_ages"></div>');
                 var r3 = riga(animali, form.find('.astro_be_label-pets').first().text() || t('pets', 'Animali'), 0);
 
+                var rRagazzi = riga(ragazzi, form.find('.astro_be_label-teens').first().text(), 0);
+                var rInfanti = riga(infanti, form.find('.astro_be_label-infants').first().text(), 0);
+                var rNeonati = riga(neonati, form.find('.astro_be_label-babies').first().text(), 0);
+
                 if (r1) { pannello.append(r1); }
+                if (rRagazzi) { pannello.append(rRagazzi); }
                 if (r2) { pannello.append(r2); pannello.append(boxEta); }
+                if (rInfanti) { pannello.append(rInfanti); }
+                if (rNeonati) { pannello.append(rNeonati); }
                 if (r3) { pannello.append(r3); }
 
                 var pulsanti = $('<div class="astro_be_compact_panel_buttons">' +
@@ -302,14 +326,17 @@
                         if (v > 0) { parti.push(v + ' ' + (v === 1 ? uno : molti)); }
                     }
                     pezzo(adulti, t('adult_one', 'adulto'), t('adult_many', 'adulti'));
+                    pezzo(ragazzi, t('teen_one', 'ragazzo'), t('teen_many', 'ragazzi'));
                     pezzo(bambini, t('child_one', 'bambino'), t('child_many', 'bambini'));
+                    pezzo(infanti, t('infant_one', 'neonato'), t('infant_many', 'neonati'));
+                    pezzo(neonati, t('baby_one', 'neonato'), t('baby_many', 'neonati'));
                     pezzo(animali, t('pet_one', 'animale'), t('pet_many', 'animali'));
                     bottone.find('.astro_be_compact_value').text(parti.length ? parti.join(', ') : '—');
                 }
 
                 var memoria = {};
                 function apri() {
-                    memoria = { a: adulti.val(), b: bambini.val(), p: animali.val(),
+                    memoria = { c: contatori.map(function (s) { return s.val(); }),
                                 e: eta.map(function () { return this.value; }).get() };
                     pannello.prop('hidden', false);
                     bottone.attr('aria-expanded', 'true');
@@ -320,9 +347,7 @@
                 bottone.on('click', function () { pannello.prop('hidden') ? apri() : chiudi(); });
                 pulsanti.find('[data-role="save"]').on('click', function () { chiudi(); bottone.trigger('focus'); });
                 pulsanti.find('[data-role="cancel"]').on('click', function () {
-                    if (adulti.length) { adulti.val(memoria.a).trigger('change'); }
-                    if (bambini.length) { bambini.val(memoria.b).trigger('change'); }
-                    if (animali.length) { animali.val(memoria.p).trigger('change'); }
+                    contatori.forEach(function (s, i) { if (s.length) { s.val(memoria.c[i]).trigger('change'); } });
                     eta.each(function (i) { this.value = memoria.e[i]; });
                     chiudi(); bottone.trigger('focus');
                 });

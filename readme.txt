@@ -3,7 +3,7 @@ Contributors: alian
 Tags: booking engine, hotel booking, hotel widget, hotel booking engine, booking widget
 Requires at least: 6.0.1
 Tested up to: 7.2
-Stable tag: 2.10.0
+Stable tag: 2.10.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -151,6 +151,15 @@ Nothing is sent while the page loads, and the plugin does not collect or store a
 The providers, with the links to their privacy policies and terms, are listed above under Supported hotel booking engine providers.
 
 == Changelog ==
+
+= 2.10.1 =
+* Fixed: Passepartout, the adults and the children did not reach the booking engines that open on booking.passepartout.cloud. Paste the address of yours in the new Booking engine address setting: the search opens on the rooms with the dates, the adults, the children with their ages, the language and the promotional code. Without it the form works as before, with the Albergo and OidPortaleXAlbergo codes, as some hotels are still on the previous booking engine.
+* Fixed: Simple Booking and 5Stelle, the children of 0 years were left out of the search.
+* Fixed: Simple Booking and 5Stelle, with a minimum child age of 1 or more the search had more children than the ones chosen.
+* Fixed: Simple Booking and 5Stelle, with two booking forms on the same page each form sends its own children.
+* Fixed: Passepartout and Iperbooking, the discount code field was missing from the modern style.
+* Fixed: modern style, the infants of Ericsoft, RevPlus, SiteMinder and Witbooking, the teens and the babies of WuBook and the treatment of Iperbooking were missing from the form, and the search went out with their default values.
+* Compatibility: tested with WordPress 7.2.
 
 = 2.10.0 =
 * Added: Hotel Spider provider (Switzerland): adults, children with their ages and promo code; the search opens on the rooms.
@@ -353,6 +362,9 @@ The providers, with the links to their privacy policies and terms, are listed ab
 * Initial version.
 
 == Upgrade Notice ==
+
+= 2.10.1 =
+Simple Booking and 5Stelle: the number of children in the search is now right, children of 0 years included. Passepartout: if your booking engine opens on booking.passepartout.cloud, paste its address in the settings. Updating from before 2.8.0? This release also brings its security fixes.
 
 = 2.10.0 =
 Nine new providers, 64 in all, accessibility fixes for the date fields, tested with WordPress 7.2. Updating from a version before 2.8.0? This release also brings the 2.8.0 security fixes.

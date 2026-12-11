@@ -3,7 +3,7 @@
  * Plugin Name:       Astro Booking Engine
  * Plugin URI:        https://wordpress.org/plugins/astro-booking-engine
  * Description:       Hotel booking form via Gutenberg block or shortcode, independent from the provider: switch booking engine anytime, your form stays the same.
- * Version:           2.10.0
+ * Version:           2.10.1
  * Requires at least: 6.0.1
  * Requires PHP:      7.4
  * Author:            Alian Schiavoncini
@@ -37,7 +37,7 @@ if ( is_admin() ) {
 /**
  * Plugin constants.
  */
-define('ASTRO_BE_VERSION', '2.10.0');
+define('ASTRO_BE_VERSION', '2.10.1');
 define('ASTRO_BE_PREFIX', 'astro_be_');
 define('ASTRO_BE_TEXTDOMAIN', 'astro-booking-engine');
 
@@ -130,6 +130,12 @@ function astro_be_enqueue_files() {
 			'adult_many' => __( 'adults', 'astro-booking-engine' ),
 			'child_one'  => __( 'child', 'astro-booking-engine' ),
 			'child_many' => __( 'children', 'astro-booking-engine' ),
+			'teen_one'   => __( 'teen', 'astro-booking-engine' ),
+			'teen_many'  => __( 'teens', 'astro-booking-engine' ),
+			'infant_one' => __( 'infant', 'astro-booking-engine' ),
+			'infant_many' => __( 'infants', 'astro-booking-engine' ),
+			'baby_one'   => __( 'baby', 'astro-booking-engine' ),
+			'baby_many'  => __( 'babies', 'astro-booking-engine' ),
 			'pet_one'    => __( 'pet', 'astro-booking-engine' ),
 			'pet_many'   => __( 'pets', 'astro-booking-engine' ),
 			// nomi per chi naviga con lo screen reader: "+" e "-" da soli non dicono di cosa

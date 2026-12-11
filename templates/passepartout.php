@@ -8,9 +8,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $provider = esc_attr('passepartout');
 $astro_be_prefix = esc_attr(ASTRO_BE_PREFIX);
+// Con il codice del portale si usa il motore nuovo (booking.passepartout.cloud); senza, quello precedente
+// (webhotels.passepartout.cloud): alcuni hotel sono ancora li' e sul nuovo non esistono.
+$passepartout_portal = astro_be_get_sanitized_option($astro_be_prefix.$provider.'_oidPortale');
 ?>
 <div class="astro_be <?php echo esc_attr( $astro_be_prefix . esc_attr($provider) ); ?>">
 
+    <?php if ( '' !== $passepartout_portal ) { ?>
+    <form class="astro_be_form astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>"
+          method="get"
+          action="<?php echo esc_url( 'https://booking.passepartout.cloud/booking' ); ?>"
+          target="<?php echo esc_attr( get_option($astro_be_prefix.$provider.'_form_target') ); ?>">
+
+        <input type="hidden" name="oidPortale" value="<?php echo esc_attr( $passepartout_portal ); ?>" />
+        <input type="hidden" name="lingua" value="<?php echo esc_attr( astro_return_passepartout_language() ); ?>" />
+        <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_checkin" name="arrivo" value="" />
+        <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_checkout" name="partenza" value="" />
+        <?php //gli ospiti, in JSON: li compone il JS ?>
+        <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_camere" name="camere" value="" data-adults="<?php echo esc_attr( max( 1, astro_be_get_count_option($astro_be_prefix.$provider.'_adults_n_default') ) ); ?>" />
+
+    <?php } else { ?>
     <form class="astro_be_form astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>"
           method="<?php echo esc_attr( get_option($astro_be_prefix.$provider.'_form_method') ); ?>"
           action="https://webhotels.passepartout.cloud/2023B/Booking"
@@ -32,6 +49,8 @@ $astro_be_prefix = esc_attr(ASTRO_BE_PREFIX);
         <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_rooms_index" name="PersoneXCamera[0].Indice" value="0" />
         <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_adults" name="PersoneXCamera[0].Adulti" value="1" />
         <input type="hidden" id="astro_be_form<?php echo esc_attr( '_'. esc_attr($provider) ); ?>_children" name="PersoneXCamera[0].QuantitaRiduzioni" value="0" />
+
+    <?php } ?>
 
         <!-- <?php echo esc_attr(ASTRO_BE_PREFIX); ?>dates -->
         <div class="<?php echo esc_attr( $astro_be_prefix . 'row' ); ?> <?php echo esc_attr( $astro_be_prefix . 'dates' ); ?>">
@@ -145,7 +164,7 @@ $astro_be_prefix = esc_attr(ASTRO_BE_PREFIX);
                     <div class="<?php echo esc_attr( $astro_be_prefix . 'column ' . $astro_be_prefix . 'column-' . $field_class ); ?> <?php echo esc_attr( $astro_be_prefix . 'column-' . $field_class . '-' . esc_attr($x) ); ?>">
                         <div class="<?php echo esc_attr( $astro_be_prefix . 'column-inner' ); ?>">
                             <label for="<?php echo esc_attr( $astro_be_prefix . $provider . '-' . $field_class . '-' . esc_attr($x) ); ?>" class="<?php echo esc_attr( $astro_be_prefix . 'label' ); ?> <?php echo esc_attr( $astro_be_prefix . 'label-' . $field_class ); ?>"><?php echo esc_html($field_label); ?> <?php echo esc_html($x); ?></label>
-                            <select class="<?php echo esc_attr( $astro_be_prefix . 'select' ); ?> <?php echo esc_attr( $astro_be_prefix . 'select-' . $field_class ); ?>" size="1" name="PersoneXCamera[0].Riduzioni[<?php echo esc_attr(($x - 1)); ?>].Eta">
+                            <select class="<?php echo esc_attr( $astro_be_prefix . 'select' ); ?> <?php echo esc_attr( $astro_be_prefix . 'select-' . $field_class ); ?>" size="1"<?php if ( '' === $passepartout_portal ) { ?> name="PersoneXCamera[0].Riduzioni[<?php echo esc_attr(($x - 1)); ?>].Eta"<?php } ?>>
 								<?php for ($i = $childage_min; $i <= $childage_max; $i++) { ?>
                                     <option value="<?php echo esc_attr($i); ?>"><?php echo esc_html($i); ?></option>
 								<?php } ?>
@@ -166,7 +185,7 @@ $astro_be_prefix = esc_attr(ASTRO_BE_PREFIX);
 		if ($discount_code_enable) {
 			$field_class = esc_attr('discount');
 			$field_label = __( 'Discount code', 'astro-booking-engine' );
-			$field_name = 'CodicePromozione'; //provider field name
+			$field_name = ( '' !== $passepartout_portal ) ? 'codicePromozione' : 'CodicePromozione'; //provider field name
 			?>
             <!-- <?php echo esc_attr( $astro_be_prefix.$field_class ); ?> -->
             <div class="<?php echo esc_attr( $astro_be_prefix . 'row' ); ?> <?php echo esc_attr( $astro_be_prefix . $field_class ); ?>">

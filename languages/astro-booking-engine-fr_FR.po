@@ -2,10 +2,10 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Astro Booking Engine 2.10.0\n"
+"Project-Id-Version: Astro Booking Engine 2.10.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/src\n"
 "POT-Creation-Date: 2026-11-24T20:53:49+00:00\n"
-"PO-Revision-Date: 2026-12-09 18:00+0100\n"
+"PO-Revision-Date: 2026-12-11 18:00+0100\n"
 "Last-Translator: Alian Schiavoncini\n"
 "Language-Team: French (France)\n"
 "Language: fr_FR\n"
@@ -3110,3 +3110,35 @@ msgstr "L'adresse de votre moteur de réservation RoomCloud, telle quelle : http
 
 msgid "The address of your SysHotel booking engine, as it is: https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"
 msgstr "L'adresse de votre moteur de réservation SysHotel, telle quelle : https://pay.syshotelonline.it/booking/sc_scheda.php?hotel=123&lingua=I&stile=your-hotel.css"
+
+#: includes/tabs/tab-settings-passepartout.php
+msgid "Open your Passepartout booking engine and copy its address, as it is: https://booking.passepartout.cloud/booking?oidPortale=1234. The number alone works as well. With this address the booking engine receives the dates, the adults, the children with their ages, the language and the promotional code."
+msgstr "Ouvrez votre moteur de réservation Passepartout et copiez son adresse telle quelle : https://booking.passepartout.cloud/booking?oidPortale=1234. Le numéro seul fonctionne aussi. Avec cette adresse, le moteur de réservation reçoit les dates, les adultes, les enfants avec leurs âges, la langue et le code promotionnel."
+
+#: includes/tabs/tab-settings-passepartout.php
+msgid "Previous booking engine (webhotels.passepartout.cloud): Albergo and OidPortaleXAlbergo are used only when the booking engine address above is empty. Fill in the address above only if your booking engine opens on booking.passepartout.cloud."
+msgstr "Moteur de réservation précédent (webhotels.passepartout.cloud) : Albergo et OidPortaleXAlbergo ne sont utilisés que lorsque l'adresse du moteur de réservation ci-dessus est vide. Remplissez l'adresse ci-dessus uniquement si votre moteur de réservation s'ouvre sur booking.passepartout.cloud."
+
+#: astro-booking-engine.php
+msgid "teen"
+msgstr "adolescent"
+
+#: astro-booking-engine.php
+msgid "teens"
+msgstr "adolescents"
+
+#: astro-booking-engine.php
+msgid "infant"
+msgstr "bébé"
+
+#: astro-booking-engine.php
+msgid "infants"
+msgstr "bébés"
+
+#: astro-booking-engine.php
+msgid "baby"
+msgstr "nourrisson"
+
+#: astro-booking-engine.php
+msgid "babies"
+msgstr "nourrissons"
